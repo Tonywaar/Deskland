@@ -110,6 +110,9 @@
   }
   .schedule-error { margin: 8px 0 0; color: var(--danger); font-size: 12px; line-height: 1.4; }
   .schedule-error[hidden] { display: none; }
+  /* Switch off: the card shows only its title and the switch. */
+  .schedule-card:not(.open) .schedule-note, .schedule-card:not(.open) .schedule-grid, .schedule-card:not(.open) .schedule-error { display: none; }
+  .schedule-card:not(.open) { padding-bottom: 14px; }
   .section-title { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; margin-bottom: 10px; }
   /* Columns follow the width. Extra themes scroll (many packs and hundreds of themes later). */
   .theme-list { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
@@ -574,8 +577,9 @@ $('themes').addEventListener('click', e => {
   if (!b || b.disabled) return;
   if (b.dataset.locked === 'true') { showPurchase(b.dataset.id); return; }
   if (b.dataset.id === state.theme) return;
-  if (state.schedule.on) {
+  if (state.schedule.on || schedulePending) {
     state.schedule.on = false;
+    schedulePending = false;
     scheduleError = '';
     fillSchedule();
   }
@@ -588,6 +592,10 @@ $('themes').addEventListener('click', e => {
 /* ---------- time schedule: theme 2 from the chosen minute until 7:00 AM, then theme 1 ---------- */
 const SCHEDULE_MORNING = 7 * 60;
 let scheduleError = '';
+// The switch is on but a theme or the time is still missing: keep the switch and the fields shown, and the host schedule off.
+// The schedule starts on its own once both themes and a time are picked.
+let schedulePending = false;
+const syncScheduleCard = () => document.querySelector('.schedule-card').classList.toggle('open', $('scheduleOn').checked);
 const parseEvening = value => {
   const m = /^(\d{2}):(\d{2})$/.exec(value || '');
   if (!m) return null;
@@ -624,9 +632,10 @@ function fillSchedule() {
     el.innerHTML = `<option value="">${t('schedulePick')}</option>` + themes.map(th => `<option value="${th.id}">${th.name}</option>`).join('');
     el.value = themes.some(th => th.id === cur) ? cur : '';
   }
-  $('scheduleOn').checked = !!state.schedule.on;
+  $('scheduleOn').checked = !!state.schedule.on || schedulePending;
   if (document.activeElement !== $('scheduleEvening')) $('scheduleEvening').value = state.schedule.evening || '';
   showScheduleError();
+  syncScheduleCard();
 }
 function applyScheduleLocal() {
   const want = scheduleWant(new Date());
@@ -641,17 +650,21 @@ function onScheduleEdit() {
   const evening = $('scheduleEvening').value;
   const wantOn = $('scheduleOn').checked;
   const mins = parseEvening(evening);
+  if (!wantOn) { schedulePending = false; scheduleError = ''; }
   if (mins === SCHEDULE_MORNING) {
     scheduleError = 'scheduleErrorTime';
-    $('scheduleOn').checked = state.schedule.on;
+    schedulePending = wantOn && !state.schedule.on;
+    $('scheduleOn').checked = wantOn;
     $('scheduleEvening').value = state.schedule.evening || '';
     showScheduleError();
+    syncScheduleCard();
     $('scheduleEvening').focus();
     return;
   }
   if (wantOn && (!theme1 || !theme2 || mins == null)) {
     scheduleError = 'scheduleErrorThemes';
-    $('scheduleOn').checked = false;
+    schedulePending = true;
+    syncScheduleCard();
     state.schedule.on = false;
     state.schedule.theme1 = theme1;
     state.schedule.theme2 = theme2;
@@ -661,8 +674,10 @@ function onScheduleEdit() {
     return;
   }
   scheduleError = '';
+  schedulePending = false;
   state.schedule = { on: wantOn, theme1, theme2, evening: mins != null ? evening : state.schedule.evening };
   showScheduleError();
+  syncScheduleCard();
   send({ t: 'schedule', on: state.schedule.on, theme1: state.schedule.theme1, theme2: state.schedule.theme2, evening: state.schedule.evening });
   if (!host) applyScheduleLocal();
 }
