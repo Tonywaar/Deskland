@@ -10,8 +10,8 @@
   - Themes and parameters come from themes.json. Controls are generated from that list.
   - Live preview: an iframe loads the theme page in ?preview=1 mode, using the real icon positions on your desktop.
   - Messages with the host (JSON strings):
-      sent: hello / set {theme,key,value} / reset {theme} / theme {id} / autostart {v} / share / shareVideo / openShare / revealShare / updateProgram
-      received: init {theme,params,screen,autostart,autostartWarn} / icons {vis,r} / autostart {v} / recProgress {p}
+      sent: hello / set {theme,key,value} / reset {theme} / theme {id} / schedule {on,theme1,theme2,evening} / autostart {v} / share / shareVideo / openShare / revealShare / updateProgram
+      received: init {theme,params,screen,autostart,autostartWarn,scheduleOn,scheduleTheme1,scheduleTheme2,scheduleEvening} / schedule {on,theme1,theme2,evening,error} / icons {vis,r} / autostart {v} / recProgress {p}
             / shareResult {ok,kind?,thumb,path,url?,msg} (when kind = 'video', url is a video address that can play directly)
             / updateState {version,status,progress,error} (store-edition download and install progress comes from the host)
       autostartWarn: notice when Start with Windows did not run this time (security software blocked it). An empty string means no problem. Clicking "Got it" sends autostartWarnSeen.
@@ -21,7 +21,7 @@
   :root {
     --bg: #ffffff; --panel: #f5f5f3; --panel-2: #ebebe8; --line: #deded9;
     --text: #171717; --muted: #646461; --faint: #80807c;
-    --accent: #171717; --accent-ink: #ffffff; --accent-soft: rgba(0, 0, 0, .06); --track: #deded9;
+    --accent: #171717; --accent-ink: #ffffff; --accent-soft: rgba(0, 0, 0, .06); --track: #deded9; --danger: #9f1d14;
     --shadow: 0 0 0 transparent; --selection-shadow: 0 0 0 1px rgba(128, 128, 128, .28), 0 6px 18px rgba(0, 0, 0, .09);
     color-scheme: light;
   }
@@ -29,7 +29,7 @@
     :root {
       --bg: #171717; --panel: #232322; --panel-2: #30302e; --line: #42423e;
       --text: #f5f5f1; --muted: #b7b7b0; --faint: #999991;
-      --accent: #f5f5f1; --accent-ink: #171717; --accent-soft: rgba(255, 255, 255, .08); --track: #454540;
+      --accent: #f5f5f1; --accent-ink: #171717; --accent-soft: rgba(255, 255, 255, .08); --track: #454540; --danger: #ffb4ab;
       --selection-shadow: 0 0 0 1px rgba(160, 160, 160, .45), 0 6px 18px rgba(0, 0, 0, .24);
       color-scheme: dark;
     }
@@ -100,6 +100,16 @@
   .collection-head { flex: none; padding: 2px 4px 22px; }
   .collection-head h1 { font-size: clamp(26px, 2.8vw, 36px); font-weight: 650; letter-spacing: -.05em; line-height: 1.25; }
   .collection-head p { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .schedule-card { flex: none; margin: 0 0 18px; padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .schedule-card .switch-row { color: var(--text); font-weight: 650; }
+  .schedule-note { margin: 8px 0 10px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .schedule-grid { display: grid; grid-template-columns: 1fr 1fr 140px; gap: 8px 10px; }
+  .schedule-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--muted); font-size: 11px; font-weight: 600; }
+  .schedule-field select, .schedule-field input[type="time"] {
+    width: 100%; font: inherit; font-weight: 550; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px;
+  }
+  .schedule-error { margin: 8px 0 0; color: var(--danger); font-size: 12px; line-height: 1.4; }
+  .schedule-error[hidden] { display: none; }
   .section-title { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; margin-bottom: 10px; }
   /* Columns follow the width. Extra themes scroll (many packs and hundreds of themes later). */
   .theme-list { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
@@ -262,6 +272,7 @@
     .top-right { gap: 12px; }
     .layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; padding: 0 24px; }
     .theme-list { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px; }
+    .schedule-grid { grid-template-columns: 1fr; }
     .theme-copy { padding: 14px 13px 12px; }
     .theme .name { font-size: 20px; }
     .side { padding: 18px; }
@@ -291,6 +302,20 @@
       <h1 data-i18n="collectionTitle">Find your scenery.</h1>
       <p data-i18n="collectionSubtitle">Make your icons part of the landscape.</p>
     </div>
+    <section class="schedule-card" aria-labelledby="scheduleLabel">
+      <label class="switch-row" for="scheduleOn">
+        <span id="scheduleLabel" data-i18n="schedule">Switch by time</span>
+        <input type="checkbox" id="scheduleOn" role="switch">
+        <i class="switch" aria-hidden="true"></i>
+      </label>
+      <p class="schedule-note" data-i18n="scheduleNote">Theme 2 starts at the time you pick. Theme 1 returns at 7:00 AM. Deskland checks the clock when it starts, at each new hour, and when the PC wakes.</p>
+      <div class="schedule-grid">
+        <label class="schedule-field"><span data-i18n="scheduleTheme1">Theme 1</span><select id="scheduleTheme1"></select></label>
+        <label class="schedule-field"><span data-i18n="scheduleTheme2">Theme 2</span><select id="scheduleTheme2"></select></label>
+        <label class="schedule-field"><span data-i18n="scheduleTime">Switch time</span><input type="time" id="scheduleEvening" step="60"></label>
+      </div>
+      <p class="schedule-error" id="scheduleError" hidden></p>
+    </section>
     <div class="update-notice" id="updateNotice" hidden role="status" aria-live="polite">
       <span class="update-symbol" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5"/><path d="M4 12v3.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></span>
       <div class="update-copy"><b data-i18n="updateAvailable">Update available</b><p id="updateVersion"></p></div>
@@ -383,6 +408,7 @@ const send = m => { if (host) host.postMessage(JSON.stringify(m)); };
 
 const state = { registry0: null, registry: null, theme: 'beach', params: {}, screen: null, icons: null,
   langSetting: 'en', langSys: 'en', autostartWarn: false, autostartSw: '',
+  schedule: { on: false, theme1: '', theme2: '', evening: '' },
   updateVersion: '', updateStatus: '', updateProgress: -1, updateError: '' };
 const $ = id => document.getElementById(id);
 const frame = $('preview');
@@ -459,7 +485,7 @@ async function setLang() {
 // Refill every on-screen label. The preview does not reload.
 function rerenderTexts() {
   if (!state.screen) return;
-  renderHead(); renderThemes(); renderControls(); updateFoot(); shareBusy(shareState); showAutostartWarn(); showUpdate(); updatePurchaseText();
+  renderHead(); renderThemes(); renderControls(); fillSchedule(); updateFoot(); shareBusy(shareState); showAutostartWarn(); showUpdate(); updatePurchaseText();
 }
 if ($('lang')) $('lang').addEventListener('change', e => {
   state.langSetting = e.target.value;
@@ -518,11 +544,102 @@ $('themes').addEventListener('click', e => {
   if (!b || b.disabled) return;
   if (b.dataset.locked === 'true') { showPurchase(b.dataset.id); return; }
   if (b.dataset.id === state.theme) return;
+  if (state.schedule.on) {
+    state.schedule.on = false;
+    scheduleError = '';
+    fillSchedule();
+  }
   state.theme = b.dataset.id;
   send({ t: 'theme', id: state.theme });
   if (seedOf(state.theme) === undefined) setSeed(newSeed(), false);   // No seed yet: assign one so the desktop and the preview start as the same scene.
   showTheme();
 });
+
+/* ---------- time schedule: theme 2 from the chosen minute until 7:00 AM, then theme 1 ---------- */
+const SCHEDULE_MORNING = 7 * 60;
+let scheduleError = '';
+const parseEvening = value => {
+  const m = /^(\d{2}):(\d{2})$/.exec(value || '');
+  if (!m) return null;
+  const h = +m[1], min = +m[2];
+  if (h > 23 || min > 59) return null;
+  return h * 60 + min;
+};
+// Same rule as Settings.ThemeForSchedule in the host. Keep the two copies matched.
+function scheduleWantsTheme2(nowMin, eveningMin) {
+  if (eveningMin === SCHEDULE_MORNING) return false;
+  if (eveningMin > SCHEDULE_MORNING) return nowMin >= eveningMin || nowMin < SCHEDULE_MORNING;
+  return nowMin >= eveningMin && nowMin < SCHEDULE_MORNING;
+}
+function scheduleWant(now) {
+  if (!state.schedule.on) return null;
+  const evening = parseEvening(state.schedule.evening);
+  if (evening == null || evening === SCHEDULE_MORNING) return null;
+  if (!themeById(state.schedule.theme1) || themeById(state.schedule.theme1).status !== 'ready') return null;
+  if (!themeById(state.schedule.theme2) || themeById(state.schedule.theme2).status !== 'ready') return null;
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  return scheduleWantsTheme2(nowMin, evening) ? state.schedule.theme2 : state.schedule.theme1;
+}
+function showScheduleError() {
+  const err = $('scheduleError');
+  err.hidden = !scheduleError;
+  err.textContent = scheduleError ? t(scheduleError) : '';
+}
+function fillSchedule() {
+  if (!state.registry) return;
+  const themes = state.registry.themes.filter(th => th.status === 'ready' && th.locked !== true);
+  for (const id of ['scheduleTheme1', 'scheduleTheme2']) {
+    const el = $(id);
+    const cur = id === 'scheduleTheme1' ? state.schedule.theme1 : state.schedule.theme2;
+    el.innerHTML = `<option value="">${t('schedulePick')}</option>` + themes.map(th => `<option value="${th.id}">${th.name}</option>`).join('');
+    el.value = themes.some(th => th.id === cur) ? cur : '';
+  }
+  $('scheduleOn').checked = !!state.schedule.on;
+  if (document.activeElement !== $('scheduleEvening')) $('scheduleEvening').value = state.schedule.evening || '';
+  showScheduleError();
+}
+function applyScheduleLocal() {
+  const want = scheduleWant(new Date());
+  if (!want || want === state.theme) return;
+  state.theme = want;
+  if (seedOf(state.theme) === undefined) setSeed(newSeed(), false);
+  showTheme();
+}
+function onScheduleEdit() {
+  const theme1 = $('scheduleTheme1').value;
+  const theme2 = $('scheduleTheme2').value;
+  const evening = $('scheduleEvening').value;
+  const wantOn = $('scheduleOn').checked;
+  const mins = parseEvening(evening);
+  if (mins === SCHEDULE_MORNING) {
+    scheduleError = 'scheduleErrorTime';
+    $('scheduleOn').checked = state.schedule.on;
+    $('scheduleEvening').value = state.schedule.evening || '';
+    showScheduleError();
+    $('scheduleEvening').focus();
+    return;
+  }
+  if (wantOn && (!theme1 || !theme2 || mins == null)) {
+    scheduleError = 'scheduleErrorThemes';
+    $('scheduleOn').checked = false;
+    state.schedule.on = false;
+    state.schedule.theme1 = theme1;
+    state.schedule.theme2 = theme2;
+    if (mins != null) state.schedule.evening = evening;
+    showScheduleError();
+    send({ t: 'schedule', on: false, theme1: state.schedule.theme1, theme2: state.schedule.theme2, evening: state.schedule.evening });
+    return;
+  }
+  scheduleError = '';
+  state.schedule = { on: wantOn, theme1, theme2, evening: mins != null ? evening : state.schedule.evening };
+  showScheduleError();
+  send({ t: 'schedule', on: state.schedule.on, theme1: state.schedule.theme1, theme2: state.schedule.theme2, evening: state.schedule.evening });
+  if (!host) applyScheduleLocal();
+}
+$('scheduleOn').addEventListener('change', onScheduleEdit);
+$('scheduleTheme1').addEventListener('change', onScheduleEdit);
+$('scheduleTheme2').addEventListener('change', onScheduleEdit);
+$('scheduleEvening').addEventListener('change', onScheduleEdit);
 
 /* ---------- refresh: a new scene (a new seed stored per theme; desktop and preview share it) ---------- */
 const newSeed = () => Math.floor(Math.random() * 1e6);
@@ -784,6 +901,13 @@ function onHost(m) {
     setLang().then(() => {        // Load English first, then draw the UI. Ignore m.lang, m.langEff, and m.langSys.
       state.theme = themeById(m.theme) && themeById(m.theme).status === 'ready' ? m.theme : 'beach';
       state.params = m.params || {};
+      state.schedule = {
+        on: !!m.scheduleOn,
+        theme1: m.scheduleTheme1 || '',
+        theme2: m.scheduleTheme2 || '',
+        evening: m.scheduleEvening || ''
+      };
+      scheduleError = '';
       state.screen = m.screen;
       $('autostart').checked = !!m.autostart;
       state.autostartWarn = !!m.autostartWarn;
@@ -791,12 +915,18 @@ function onHost(m) {
       showAutostartWarn();
       showUpdate();
       showTheme();
+      fillSchedule();
       document.documentElement.classList.add('ready');
     });
   } else if (m.t === 'themeChanged') {
     if (!themeById(m.id) || themeById(m.id).status !== 'ready') return;
     state.theme = m.id;
     showTheme();
+  } else if (m.t === 'schedule') {
+    state.schedule = { on: !!m.on, theme1: m.theme1 || '', theme2: m.theme2 || '', evening: m.evening || '' };
+    scheduleError = m.error === 'time' ? 'scheduleErrorTime' : m.error === 'themes' ? 'scheduleErrorThemes' : '';
+    fillSchedule();
+    if (m.error === 'time') $('scheduleEvening').focus();
   } else if (m.t === 'updateState') {
     state.updateVersion = String(m.version || '').trim();
     state.updateStatus = m.status || (state.updateVersion ? 'available' : '');

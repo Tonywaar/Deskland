@@ -217,7 +217,45 @@ static class Settings
     static readonly string FilePath = Path.Combine(Log.DataDir, "settings.json");
     public static string Theme = "beach";
     public static string Lang = "auto";                // UI language: "auto" (follow the system) or one entry in I18n.Supported
+    public static bool ScheduleOn;                     // Off until the user turns it on
+    public static string ScheduleTheme1 = "";          // Shown from 7:00 AM until the chosen time, or outside a short morning window
+    public static string ScheduleTheme2 = "";          // Shown from the chosen time until 7:00 AM
+    public static string ScheduleEvening = "";         // Local "HH:mm". 07:00 is rejected because that is the return time
+    public const int ScheduleMorning = 7 * 60;
     public static Dictionary<string, Dictionary<string, object>> Params = new Dictionary<string, Dictionary<string, object>>();
+
+    public static bool TryParseEvening(string text, out int minutes)
+    {
+        minutes = -1;
+        if (string.IsNullOrEmpty(text)) return false;
+        string[] parts = text.Split(':');
+        if (parts.Length < 2 || parts[0].Length != 2 || parts[1].Length < 2) return false;
+        int hour, minute;
+        if (!int.TryParse(parts[0], out hour) || !int.TryParse(parts[1], out minute)) return false;
+        if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return false;
+        minutes = hour * 60 + minute;
+        return true;
+    }
+
+    public static string FormatEvening(int minutes)
+    {
+        return (minutes / 60).ToString("00") + ":" + (minutes % 60).ToString("00");
+    }
+
+    // Theme 2 is on from the chosen minute until 7:00 AM.
+    // After 7:00 AM that window crosses midnight. Before 7:00 AM it is only the short stretch up to 7:00.
+    public static string ThemeForSchedule(DateTime local)
+    {
+        if (!ScheduleOn) return null;
+        int evening;
+        if (!TryParseEvening(ScheduleEvening, out evening) || evening == ScheduleMorning) return null;
+        if (string.IsNullOrEmpty(ScheduleTheme1) || string.IsNullOrEmpty(ScheduleTheme2)) return null;
+        int now = local.Hour * 60 + local.Minute;
+        bool second = evening > ScheduleMorning
+            ? (now >= evening || now < ScheduleMorning)
+            : (now >= evening && now < ScheduleMorning);
+        return second ? ScheduleTheme2 : ScheduleTheme1;
+    }
 
     public static void Load()
     {
@@ -229,6 +267,10 @@ static class Settings
             object v;
             if (root.TryGetValue("theme", out v) && v is string) Theme = (string)v;
             if (root.TryGetValue("lang", out v) && v is string) Lang = (string)v;
+            if (root.TryGetValue("scheduleOn", out v) && v is bool) ScheduleOn = (bool)v;
+            if (root.TryGetValue("scheduleTheme1", out v) && v is string) ScheduleTheme1 = (string)v;
+            if (root.TryGetValue("scheduleTheme2", out v) && v is string) ScheduleTheme2 = (string)v;
+            if (root.TryGetValue("scheduleEvening", out v) && v is string) ScheduleEvening = (string)v;
             if (root.TryGetValue("params", out v) && v is Dictionary<string, object>)
                 foreach (var kv in (Dictionary<string, object>)v)
                 {
@@ -245,7 +287,10 @@ static class Settings
         try
         {
             Directory.CreateDirectory(Log.DataDir);
-            File.WriteAllText(FilePath, Json.Stringify(Json.Obj("version", 1, "theme", Theme, "lang", Lang, "params", Params)), new UTF8Encoding(false));
+            File.WriteAllText(FilePath, Json.Stringify(Json.Obj(
+                "version", 1, "theme", Theme, "lang", Lang, "params", Params,
+                "scheduleOn", ScheduleOn, "scheduleTheme1", ScheduleTheme1,
+                "scheduleTheme2", ScheduleTheme2, "scheduleEvening", ScheduleEvening)), new UTF8Encoding(false));
         }
         catch (Exception ex) { Log.Write("Failed to save settings: " + ex.Message); }
     }
@@ -321,7 +366,8 @@ class HostContext : ApplicationContext
     readonly Queue<DateTime> restarts = new Queue<DateTime>();
     WallpaperForm form, dead;
     SettingsForm settingsWin;
-    DateTime nextStart = DateTime.MaxValue, saveDue = DateTime.MaxValue;
+    DateTime nextStart = DateTime.MaxValue, saveDue = DateTime.MaxValue, nextHourCheck = DateTime.MaxValue;
+    volatile bool scheduleWake;
     bool manualPause, exiting;
     string autoStartSw;                                 // Autostart did not run (checked only on a manual open): running security software name ("" if unrecognized); null when fine
     string updateVersion, updateUrl, updateStatus = "", updateError = "";
@@ -388,7 +434,11 @@ class HostContext : ApplicationContext
         watch = new System.Windows.Forms.Timer();
         watch.Interval = 500;
         watch.Tick += delegate { Watch(); };
+        try { SystemEvents.PowerModeChanged += OnPowerMode; }
+        catch (Exception ex) { Log.Write("Wake check was not registered: " + ex.Message); }
+        ArmScheduleHour();
         watch.Start();
+        ApplySchedule("start");
         StartForm();
         if (showSettings) OpenSettings();                // User launched the program: open settings immediately
     }
@@ -473,7 +523,9 @@ class HostContext : ApplicationContext
                 settingsWin.Post(Json.Stringify(Json.Obj("t", "init", "theme", Settings.Theme, "params", Settings.Params,
                     "screen", Json.Obj("w", scr.Width, "h", scr.Height), "autostart", IsAutoStart(),
                     "autostartWarn", autoStartSw != null, "autostartSw", autoStartSw ?? "",
-                    "lang", Settings.Lang, "langEff", I18n.Code, "langSys", I18n.Sys)));
+                    "lang", Settings.Lang, "langEff", I18n.Code, "langSys", I18n.Sys,
+                    "scheduleOn", Settings.ScheduleOn, "scheduleTheme1", Settings.ScheduleTheme1,
+                    "scheduleTheme2", Settings.ScheduleTheme2, "scheduleEvening", Settings.ScheduleEvening)));
                 if (updateVersion != null) PostUpdateState();
                 if (form != null && form.LastIcons != "") settingsWin.Post(form.LastIcons);
                 break;
@@ -503,15 +555,47 @@ class HostContext : ApplicationContext
                 if (id == null || !ThemeAllowed(id))
                 {
                     settingsWin.Post(Json.Stringify(Json.Obj("t", "themeChanged", "id", Settings.Theme)));
+                    PostSchedule("");
                     Log.Write("Rejected unauthorized or unknown theme switch: " + (id ?? "null"));
                     return;
                 }
                 string page = Themes.PageFor(pageDir, id);
                 if (page == null || id == Settings.Theme) return;
+                Settings.ScheduleOn = false;
                 Settings.Theme = id;
-                SaveSoon();
+                Settings.Save();
                 if (form != null) form.LoadPage(page);
+                PostSchedule("");
                 Log.Write("Switched theme: " + id);
+                break;
+            }
+            case "schedule":
+            {
+                object raw;
+                bool wantOn = m.TryGetValue("on", out raw) && raw is bool && (bool)raw;
+                string theme1 = m.ContainsKey("theme1") ? m["theme1"] as string : null;
+                string theme2 = m.ContainsKey("theme2") ? m["theme2"] as string : null;
+                string eveningText = m.ContainsKey("evening") ? m["evening"] as string : null;
+                if (theme1 == null) theme1 = "";
+                if (theme2 == null) theme2 = "";
+                if (eveningText == null) eveningText = "";
+                int eveningMin;
+                if (Settings.TryParseEvening(eveningText, out eveningMin) && eveningMin == Settings.ScheduleMorning)
+                {
+                    PostSchedule("time");
+                    break;
+                }
+                bool eveningOk = Settings.TryParseEvening(eveningText, out eveningMin);
+                bool themesOk = ThemeAllowed(theme1) && ThemeAllowed(theme2);
+                string error = "";
+                if (wantOn && (!themesOk || !eveningOk)) error = "themes";
+                if (theme1.Length == 0 || ThemeAllowed(theme1)) Settings.ScheduleTheme1 = theme1;
+                if (theme2.Length == 0 || ThemeAllowed(theme2)) Settings.ScheduleTheme2 = theme2;
+                if (eveningOk) Settings.ScheduleEvening = Settings.FormatEvening(eveningMin);
+                Settings.ScheduleOn = wantOn && error == "" && themesOk && eveningOk;
+                Settings.Save();
+                ApplySchedule("settings");
+                PostSchedule(error);
                 break;
             }
             case "autostartWarnSeen":
@@ -762,6 +846,47 @@ class HostContext : ApplicationContext
         autoStartItem.Checked = IsAutoStart();
     }
 
+    void OnPowerMode(object sender, PowerModeChangedEventArgs e)
+    {
+        if (e.Mode == PowerModes.Resume) scheduleWake = true;
+    }
+
+    void ArmScheduleHour()
+    {
+        DateTime now = DateTime.Now;
+        nextHourCheck = new DateTime(now.Year, now.Month, now.Day, now.Hour, 0, 0).AddHours(1);
+    }
+
+    void PostSchedule(string error)
+    {
+        if (settingsWin == null) return;
+        settingsWin.Post(Json.Stringify(Json.Obj(
+            "t", "schedule", "on", Settings.ScheduleOn,
+            "theme1", Settings.ScheduleTheme1, "theme2", Settings.ScheduleTheme2,
+            "evening", Settings.ScheduleEvening, "error", error ?? "")));
+    }
+
+    // Look at the local clock and show the theme that belongs to this minute.
+    // Used at startup, at each new hour, after wake, and when the user saves the schedule.
+    void ApplySchedule(string reason)
+    {
+        if (!Settings.ScheduleOn) return;
+        string want = Settings.ThemeForSchedule(DateTime.Now);
+        if (want == null || !ThemeAllowed(want))
+        {
+            if (reason == "start" || reason == "settings") Log.Write("Schedule is on but the saved choice is not usable");
+            return;
+        }
+        if (want == Settings.Theme) return;
+        string page = Themes.PageFor(pageDir, want);
+        if (page == null) return;
+        Settings.Theme = want;
+        Settings.Save();
+        if (form != null) form.LoadPage(page);
+        if (settingsWin != null) settingsWin.Post(Json.Stringify(Json.Obj("t", "themeChanged", "id", want)));
+        Log.Write("Schedule (" + reason + ") switched theme: " + want);
+    }
+
     void StartForm()
     {
         nextStart = DateTime.MaxValue;
@@ -811,6 +936,13 @@ class HostContext : ApplicationContext
         if (menuEvent.WaitOne(0)) ShowMenu();
         if (settingsEvent.WaitOne(0)) OpenSettings();
         if (DateTime.Now >= saveDue) { saveDue = DateTime.MaxValue; Settings.Save(); }
+        if (scheduleWake || DateTime.Now >= nextHourCheck)
+        {
+            bool wake = scheduleWake;
+            scheduleWake = false;
+            if (DateTime.Now >= nextHourCheck) ArmScheduleHour();
+            ApplySchedule(wake ? "wake" : "hour");
+        }
         if (form == null && !exiting && DateTime.Now >= nextStart) StartForm();
     }
 
@@ -819,6 +951,7 @@ class HostContext : ApplicationContext
         if (exiting) return;
         exiting = true;
         watch.Stop();
+        try { SystemEvents.PowerModeChanged -= OnPowerMode; } catch { }
         if (saveDue != DateTime.MaxValue) Settings.Save();
         if (settingsWin != null) { try { settingsWin.Close(); } catch { } }
         hotkey.Dispose();
