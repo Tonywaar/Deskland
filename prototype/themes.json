@@ -81,7 +81,8 @@
       "page": "meadow-night.html",
       "status": "ready",
       "product": "free",
-      "thumb": "radial-gradient(ellipse 22% 16% at 36% 38%, #c5d0de 60%, #8ea0b4 75%, transparent 78%), radial-gradient(ellipse 22% 16% at 46% 58%, #143028 70%, transparent 74%), radial-gradient(ellipse 18% 13% at 72% 70%, #c5d0de 60%, #8ea0b4 75%, transparent 78%), radial-gradient(ellipse 18% 13% at 80% 86%, #143028 70%, transparent 74%), linear-gradient(160deg, #1a3330 0%, #0c1820 100%)",
+      "thumb": "url(thumbs/night%20meadow.webp?v=9ab3abe450) center / cover no-repeat, radial-gradient(ellipse 22% 16% at 36% 38%, #c5d0de 60%, #8ea0b4 75%, transparent 78%), radial-gradient(ellipse 22% 16% at 46% 58%, #143028 70%, transparent 74%), radial-gradient(ellipse 18% 13% at 72% 70%, #c5d0de 60%, #8ea0b4 75%, transparent 78%), radial-gradient(ellipse 18% 13% at 80% 86%, #143028 70%, transparent 74%), linear-gradient(160deg, #1a3330 0%, #0c1820 100%)",
+      "thumbSource": "custom",
       "groups": [
         {
           "name": "Around icons",
@@ -243,7 +244,8 @@
       "page": "beach-night.html",
       "status": "ready",
       "product": "free",
-      "thumb": "radial-gradient(circle at 78% 14%, #f3f0e4 0 2.6%, rgba(170,196,214,0.45) 3.6%, transparent 14%), linear-gradient(160deg, #6b6256 0%, #6b6256 34%, #2a4a52 36%, #163848 55%, #0c2434 78%, #071820 100%)",
+      "thumb": "url(thumbs/night%20beach.webp?v=a8c2520630) center / cover no-repeat, radial-gradient(circle at 78% 14%, #f3f0e4 0 2.6%, rgba(170,196,214,0.45) 3.6%, transparent 14%), linear-gradient(160deg, #6b6256 0%, #6b6256 34%, #2a4a52 36%, #163848 55%, #0c2434 78%, #071820 100%)",
+      "thumbSource": "custom",
       "groups": [
         {
           "name": "Shoreline",
@@ -445,7 +447,8 @@
       "page": "forest-night.html",
       "status": "ready",
       "product": "free",
-      "thumb": "radial-gradient(circle at 14% 22%, #143028 9%, transparent 10%), radial-gradient(circle at 30% 14%, #1c4030 8%, transparent 9%), radial-gradient(circle at 82% 30%, #102830 10%, transparent 11%), radial-gradient(ellipse 30% 26% at 48% 52%, #1a3328 92%, transparent 96%), linear-gradient(160deg, #102018 0%, #0b1612 100%)",
+      "thumb": "url(thumbs/night%20forest.webp?v=5fc7a1fdfd) center / cover no-repeat, radial-gradient(circle at 14% 22%, #143028 9%, transparent 10%), radial-gradient(circle at 30% 14%, #1c4030 8%, transparent 9%), radial-gradient(circle at 82% 30%, #102830 10%, transparent 11%), radial-gradient(ellipse 30% 26% at 48% 52%, #1a3328 92%, transparent 96%), linear-gradient(160deg, #102018 0%, #0b1612 100%)",
+      "thumbSource": "custom",
       "groups": [
         {
           "name": "Around icons",
@@ -500,7 +503,8 @@
       "page": "doodle.html",
       "status": "ready",
       "product": "free",
-      "thumb": "radial-gradient(circle at 22% 32%, #1a1a1a 0 16px, transparent 17px), radial-gradient(circle at 48% 58%, #1a1a1a 0 26px, transparent 27px), radial-gradient(circle at 74% 36%, #e24b3a 0 12px, transparent 13px), radial-gradient(circle at 62% 78%, #1a1a1a 0 14px, transparent 15px), linear-gradient(#ffffff, #ffffff)",
+      "thumb": "url(thumbs/doodle%20light.webp?v=6d49cd1752) center / cover no-repeat, radial-gradient(circle at 22% 32%, #1a1a1a 0 16px, transparent 17px), radial-gradient(circle at 48% 58%, #1a1a1a 0 26px, transparent 27px), radial-gradient(circle at 74% 36%, #e24b3a 0 12px, transparent 13px), radial-gradient(circle at 62% 78%, #1a1a1a 0 14px, transparent 15px), linear-gradient(#ffffff, #ffffff)",
+      "thumbSource": "custom",
       "groups": [
         {
           "name": "Around icons",
@@ -558,7 +562,8 @@
       "page": "doodle-dark.html",
       "status": "ready",
       "product": "free",
-      "thumb": "radial-gradient(circle at 22% 32%, #f3f1ea 0 16px, transparent 17px), radial-gradient(circle at 48% 58%, #f3f1ea 0 26px, transparent 27px), radial-gradient(circle at 74% 36%, #ff8d7a 0 12px, transparent 13px), radial-gradient(circle at 62% 78%, #f3f1ea 0 14px, transparent 15px), linear-gradient(#141414, #141414)",
+      "thumb": "url(thumbs/doodle%20dark.webp?v=4ff63d9d28) center / cover no-repeat, radial-gradient(circle at 22% 32%, #f3f1ea 0 16px, transparent 17px), radial-gradient(circle at 48% 58%, #f3f1ea 0 26px, transparent 27px), radial-gradient(circle at 74% 36%, #ff8d7a 0 12px, transparent 13px), radial-gradient(circle at 62% 78%, #f3f1ea 0 14px, transparent 15px), linear-gradient(#141414, #141414)",
+      "thumbSource": "custom",
       "groups": [
         {
           "name": "Around icons",
@@ -693,7 +698,8 @@
       "page": "worldmap-dark.html",
       "status": "ready",
       "product": "free",
-      "thumb": "radial-gradient(ellipse 24% 30% at 30% 44%, #1c1814 84%, #c8b48a 86%, #c8b48a 90%, #141210 92%, #c8b48a 94%, transparent 96%), radial-gradient(ellipse 14% 20% at 74% 62%, #1c1814 80%, #c8b48a 84%, transparent 92%), linear-gradient(160deg, #1a1814 0%, #12100c 100%)",
+      "thumb": "url(thumbs/dark%20map.webp?v=379a8300b3) center / cover no-repeat, radial-gradient(ellipse 24% 30% at 30% 44%, #1c1814 84%, #c8b48a 86%, #c8b48a 90%, #141210 92%, #c8b48a 94%, transparent 96%), radial-gradient(ellipse 14% 20% at 74% 62%, #1c1814 80%, #c8b48a 84%, transparent 92%), linear-gradient(160deg, #1a1814 0%, #12100c 100%)",
+      "thumbSource": "custom",
       "groups": [
         {
           "name": "Around icons",
