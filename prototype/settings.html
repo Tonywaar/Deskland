@@ -176,6 +176,7 @@
   .param .label { font-weight: 600; }
   .param .hint { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; font-weight: 400; }
   .param .value { color: var(--text); font-variant-numeric: tabular-nums; font-size: 11px; min-width: 44px; text-align: right; white-space: nowrap; }
+  .hue-swatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; vertical-align: -2px; box-shadow: inset 0 0 0 1px rgba(128,128,128,.45); }
   .param.changed .value { color: var(--accent); font-weight: 600; }
   .param .right { display: flex; align-items: center; gap: 4px; }
   /* Reset one setting: shown only after it changes. */
@@ -351,7 +352,7 @@
     <div class="purchase-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
     <h3 id="purchaseTitle" data-i18n="purchaseTitle">Get the Wallpaper edition</h3>
     <p class="sub" id="purchaseTheme"></p>
-    <p class="sub" data-i18n="purchaseMessage">The preview includes Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, and Dark Map.</p>
+    <p class="sub" data-i18n="purchaseMessage">The preview includes Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, and Doodle Art Dark.</p>
     <div class="actions">
       <button class="ghost-btn" id="purchaseLater" data-i18n="purchaseLater">Keep exploring</button>
       <button class="ghost-btn primary" id="purchaseWebsite" data-i18n="purchaseWebsite">Visit website</button>
@@ -506,6 +507,7 @@ function fmt(p, v) {
   if (p.options) return p.options[v] || '';
   if (p.format === 'times') return '×' + v.toFixed(2);
   if (p.format === 'percent') return Math.round(v * 100) + '%';
+  if (p.format === 'hue') return Math.round(v) + '°';
   const s = Number.isInteger(p.step) ? String(Math.round(v)) : v.toFixed(2);
   return p.unit ? s + ' ' + p.unit : s;
 }
@@ -662,7 +664,7 @@ function renderControls() {
           <div class="row"><span class="label">${p.label}${p.hint ? `<span class="hint">${p.hint}</span>` : ''}</span>
             <span class="right">
               <button class="undo" data-reset="${p.key}" title="${t('resetOne', { v: fmt(p, p.default) })}" aria-label="${t('resetOneAria', { label: p.label })}">↺</button>
-              <span class="value" id="v-${p.key}">${fmt(p, vals[p.key])}</span>
+              <span class="value" id="v-${p.key}">${p.format === 'hue' ? `<i class="hue-swatch" style="background:hsl(${vals[p.key]} 72% 52%)"></i>` : ''}${fmt(p, vals[p.key])}</span>
             </span></div>
           ${p.options ? `<div class="opts" data-key="${p.key}" role="radiogroup" aria-label="${p.label}">${p.options.map((o, i) =>
             `<button data-opt="${i}" class="${vals[p.key] === i ? 'on' : ''}" role="radio" aria-checked="${vals[p.key] === i}">${o}</button>`).join('')}</div>` : `
@@ -692,7 +694,9 @@ function setParam(key, v) {
       if (+inp.value !== v) inp.value = v;
       fill(inp);
     }
-    $('v-' + key).textContent = fmt(p, v);
+    const valueEl = $('v-' + key);
+    if (p.format === 'hue') valueEl.innerHTML = `<i class="hue-swatch" style="background:hsl(${v} 72% 52%)"></i>${fmt(p, v)}`;
+    else valueEl.textContent = fmt(p, v);
     $('p-' + key).classList.toggle('changed', v !== p.default);
   }
   (state.params[state.theme] = state.params[state.theme] || {})[key] = v;

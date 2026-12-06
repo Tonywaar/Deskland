@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deskland · Doodle Art Light</title>
+<script>if(new URLSearchParams(location.search).has('dark')){document.documentElement.classList.add('dark');document.title='Deskland · Doodle Art Dark';}</script>
+<!--
+  Deskland doodle theme. A packed crowd of original line doodles on paper, with confetti symbols in the gaps.
+  Light is the default. doodle-dark.html adds dark=1: pale ink on black paper.
+  The crowd stays clear of icons. Characters blink and glance, and one at a time hops in place.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #ffffff; }
+  html.dark, html.dark body { background: #141414; }
+  #art { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  #ghosts { position: fixed; inset: 0; pointer-events: none; display: none; }
+  body.preview #ghosts { display: block; }
+  .ghost { position: absolute; }
+  .ghost i { position: absolute; left: 50%; top: 4px; width: 48px; height: 48px; margin-left: -24px; border-radius: 9px;
+    background: rgba(26,26,26,.08); box-shadow: 0 0 0 1px rgba(26,26,26,.28); }
+  .ghost b { position: absolute; left: 14%; right: 14%; top: 60px; height: 10px; border-radius: 5px; background: rgba(26,26,26,.18); }
+  html.dark .ghost i { background: rgba(243,241,234,.12); box-shadow: 0 0 0 1px rgba(243,241,234,.4); }
+  html.dark .ghost b { background: rgba(243,241,234,.28); }
+  body.wall #ghosts { display: none; }
+</style>
+</head>
+<body>
+<canvas id="art"></canvas>
+<script src="doodle.js"></script>
+<script src="share.js"></script>
+</body>
+</html>

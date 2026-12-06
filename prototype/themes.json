@@ -494,6 +494,122 @@
       ]
     },
     {
+      "id": "doodle",
+      "name": "Doodle Art Light",
+      "desc": "A packed crowd of original line doodles on white paper. They fill every gap and stay off your icons",
+      "page": "doodle.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "radial-gradient(circle at 22% 32%, #1a1a1a 0 16px, transparent 17px), radial-gradient(circle at 48% 58%, #1a1a1a 0 26px, transparent 27px), radial-gradient(circle at 74% 36%, #e24b3a 0 12px, transparent 13px), radial-gradient(circle at 62% 78%, #1a1a1a 0 14px, transparent 15px), linear-gradient(#ffffff, #ffffff)",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Icon gap",
+              "hint": "How far the doodles stay from your icons",
+              "min": 24,
+              "max": 160,
+              "step": 1,
+              "default": 72,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Doodles",
+          "params": [
+            {
+              "key": "size",
+              "label": "Doodle size",
+              "hint": "Bigger doodles, or more and smaller ones packed together",
+              "min": 0.7,
+              "max": 1.6,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "color",
+              "label": "Color fills",
+              "hint": "Turn off for pure black-and-white line art",
+              "default": 1,
+              "options": ["Off", "On"]
+            },
+            {
+              "key": "hue",
+              "label": "Accent",
+              "hint": "One color for the accent parts on every doodle",
+              "min": 0,
+              "max": 360,
+              "step": 1,
+              "default": 6,
+              "format": "hue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doodle-dark",
+      "name": "Doodle Art Dark",
+      "desc": "The same doodle crowd in pale ink on black paper",
+      "page": "doodle-dark.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "radial-gradient(circle at 22% 32%, #f3f1ea 0 16px, transparent 17px), radial-gradient(circle at 48% 58%, #f3f1ea 0 26px, transparent 27px), radial-gradient(circle at 74% 36%, #ff8d7a 0 12px, transparent 13px), radial-gradient(circle at 62% 78%, #f3f1ea 0 14px, transparent 15px), linear-gradient(#141414, #141414)",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Icon gap",
+              "hint": "How far the doodles stay from your icons",
+              "min": 24,
+              "max": 160,
+              "step": 1,
+              "default": 72,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Doodles",
+          "params": [
+            {
+              "key": "size",
+              "label": "Doodle size",
+              "hint": "Bigger doodles, or more and smaller ones packed together",
+              "min": 0.7,
+              "max": 1.6,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "color",
+              "label": "Color fills",
+              "hint": "Turn off for pure black-and-white line art",
+              "default": 1,
+              "options": ["Off", "On"]
+            },
+            {
+              "key": "hue",
+              "label": "Accent",
+              "hint": "One color for the accent parts on every doodle",
+              "min": 0,
+              "max": 360,
+              "step": 1,
+              "default": 6,
+              "format": "hue"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pinkforest",
       "name": "Pink Forest",
       "desc": "A watercolor forest: translucent pink treetops on fine ink trunks",

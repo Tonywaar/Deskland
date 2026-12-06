@@ -9,3 +9,6 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Third-party reference images (watermarked stock). Keep local, never commit.
+/docs/doodle/

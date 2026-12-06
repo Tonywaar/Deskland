@@ -112,7 +112,7 @@
     "comingSoon": "Coming soon:",
     "purchaseTitle": "Get the Wallpaper edition",
     "purchaseTheme": "“{name}” is included in the Wallpaper edition.",
-    "purchaseMessage": "The preview includes Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, and Dark Map.",
+    "purchaseMessage": "The preview includes Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, and Doodle Art Dark.",
     "purchaseLater": "Keep exploring",
     "purchaseWebsite": "Visit website"
   },
@@ -568,6 +568,68 @@
         "birds": {
           "label": "Birds",
           "hint": "Mostly perched on treetops, now and then flying to a nearby tree — they stay in the woods",
+          "unit": ""
+        }
+      }
+    },
+    "doodle": {
+      "name": "Doodle Art Light",
+      "desc": "A packed crowd of original line doodles on white paper. They fill every gap and stay off your icons",
+      "groups": [
+        "Around icons",
+        "Doodles"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Icon gap",
+          "hint": "How far the doodles stay from your icons"
+        },
+        "size": {
+          "label": "Doodle size",
+          "hint": "Bigger doodles, or more and smaller ones packed together"
+        },
+        "color": {
+          "label": "Color fills",
+          "hint": "Turn off for pure black-and-white line art",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "hue": {
+          "label": "Accent",
+          "hint": "One color for the accent parts on every doodle",
+          "unit": ""
+        }
+      }
+    },
+    "doodle-dark": {
+      "name": "Doodle Art Dark",
+      "desc": "The same doodle crowd in pale ink on black paper",
+      "groups": [
+        "Around icons",
+        "Doodles"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Icon gap",
+          "hint": "How far the doodles stay from your icons"
+        },
+        "size": {
+          "label": "Doodle size",
+          "hint": "Bigger doodles, or more and smaller ones packed together"
+        },
+        "color": {
+          "label": "Color fills",
+          "hint": "Turn off for pure black-and-white line art",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "hue": {
+          "label": "Accent",
+          "hint": "One color for the accent parts on every doodle",
           "unit": ""
         }
       }
