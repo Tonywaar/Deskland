@@ -107,6 +107,7 @@
     "ongoingDesc": "New scenes and elements will be added over time.",
     "noParams": "This theme has no settings yet",
     "resetOne": "Reset to default: {v}",
+    "customColor": "Custom",
     "resetOneAria": "Reset {label} to default",
     "dblclickReset": "Double-click to reset ({v})",
     "comingSoon": "Coming soon:",
@@ -596,14 +597,13 @@
             "On"
           ]
         },
-        "hue": {
-          "label": "Accent",
-          "hint": "One color for the accent parts on every doodle",
-          "unit": ""
+        "accent": {
+          "label": "Accent color",
+          "hint": "Pick any color for the accent parts on every doodle"
         },
-        "lines": {
-          "label": "Line opacity",
-          "hint": "How strong the outlines on the doodles are. Lower it for a softer, lighter look"
+        "opacity": {
+          "label": "Opacity",
+          "hint": "Fade the whole drawing toward the paper so the doodles are less distracting"
         },
         "motion": {
           "label": "Animation",
@@ -635,14 +635,13 @@
             "On"
           ]
         },
-        "hue": {
-          "label": "Accent",
-          "hint": "One color for the accent parts on every doodle",
-          "unit": ""
+        "accent": {
+          "label": "Accent color",
+          "hint": "Pick any color for the accent parts on every doodle"
         },
-        "lines": {
-          "label": "Line opacity",
-          "hint": "How strong the outlines on the doodles are. Lower it for a softer, lighter look"
+        "opacity": {
+          "label": "Opacity",
+          "hint": "Fade the whole drawing toward the paper so the doodles are less distracting"
         },
         "motion": {
           "label": "Animation",
@@ -674,14 +673,13 @@
             "On"
           ]
         },
-        "hue": {
-          "label": "Accent",
-          "hint": "One color for the accent parts on every monster",
-          "unit": ""
+        "accent": {
+          "label": "Accent color",
+          "hint": "Pick any color for the accent parts on every monster"
         },
-        "lines": {
-          "label": "Line opacity",
-          "hint": "How strong the outlines on the monsters are. Lower it for a softer, lighter look"
+        "opacity": {
+          "label": "Opacity",
+          "hint": "Fade the whole drawing toward the paper so the monsters are less distracting"
         },
         "motion": {
           "label": "Animation",
@@ -713,14 +711,13 @@
             "On"
           ]
         },
-        "hue": {
-          "label": "Accent",
-          "hint": "One color for the accent parts on every monster",
-          "unit": ""
+        "accent": {
+          "label": "Accent color",
+          "hint": "Pick any color for the accent parts on every monster"
         },
-        "lines": {
-          "label": "Line opacity",
-          "hint": "How strong the outlines on the monsters are. Lower it for a softer, lighter look"
+        "opacity": {
+          "label": "Opacity",
+          "hint": "Fade the whole drawing toward the paper so the monsters are less distracting"
         },
         "motion": {
           "label": "Animation",

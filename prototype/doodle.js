@@ -3,7 +3,7 @@
 /* Deskland · Doodle Art.
    A packed crowd of original kawaii line characters in the style of hand-drawn doodle sheets:
    thick even outlines, white fills, cute faces, inner hatching, swirls and spots, confetti in the gaps.
-   Light: black ink on white. Dark (?dark=1): pale ink on black. One accent hue tints the marked fills.
+   Light: black ink on white. Dark (?dark=1): pale ink on black. One accent color tints the marked fills.
    ?set=monsters swaps in the Doodle Monsters characters from doodle-monsters.js and a rougher confetti mix.
    The crowd packs every gap, overlapping like a sticker pile, and stays clear of the icons by `sigma`.
 
@@ -19,14 +19,14 @@ const WALL = QS.has('wallpaper');
 const PREVIEW = QS.has('preview');
 const DARK = QS.has('dark');
 const MONSTERS = QS.get('set') === 'monsters';
-const P = { sigma: 72, size: 1, color: 1, hue: 6, lines: 1, motion: 1, quality: 2, cap30: true };   // Keep public defaults equal to themes.json
+const P = { sigma: 72, size: 1, color: 1, accent: DARK ? 0xde6254 : 0xde3421, opacity: 1, motion: 1, quality: 2, cap30: true };   // Keep public defaults equal to themes.json
 const DEFAULTS = Object.assign({}, P);
 const SLIDERS = [
   { key: 'sigma', min: 24, max: 160 },
   { key: 'size', min: 0.7, max: 1.6 },
   { key: 'color', min: 0, max: 1 },      // Choice: 0 line art only, 1 color fills
-  { key: 'hue', min: 0, max: 360 },
-  { key: 'lines', min: 0.2, max: 1 },     // Line opacity: ink blended toward the paper, 1 full ink
+  { key: 'accent', min: 0, max: 0xffffff },   // Accent color as one 0xRRGGBB number, so it travels like every other setting
+  { key: 'opacity', min: 0.2, max: 1 },  // Whole drawing blended toward the paper, 1 full strength
   { key: 'motion', min: 0, max: 2 },      // How often characters blink, glance, and hop: 0 still, 1 normal, 2 twice as often
 ];
 // Same desktop grid as the other themes. share.js reads these only for the offline demo clip.
@@ -65,7 +65,6 @@ function hash(x, y, k) {
   h = Math.imul(h ^ (h >>> 13), 1274126177);
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
-function hsl(h, s, l) { return 'hsl(' + (((h % 360) + 360) % 360) + ' ' + s + '% ' + l + '%)'; }
 // Blend two #rrggbb colors: k = 1 gives a, k = 0 gives b.
 function mix(a, b, k) {
   const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
@@ -74,16 +73,16 @@ function mix(a, b, k) {
 }
 function palette() {
   const paper = DARK ? '#141414' : '#ffffff';
-  // Line opacity blends the ink toward the paper instead of using alpha, so overlapping strokes show no darker seams.
-  const fade = c => (P.lines >= 1 ? c : mix(c, paper, P.lines));
+  // Opacity blends every color toward the paper instead of using alpha, so overlapping strokes show no darker seams.
+  const fade = c => (P.opacity >= 1 ? c : mix(c, paper, P.opacity));
   return {
     ink: fade(DARK ? '#f3f1ea' : '#1a1a1a'),
     paper,
     // Color fills off: every accent fill becomes paper, which leaves pure line art.
-    accent: P.color ? hsl(P.hue, DARK ? 68 : 74, DARK ? 60 : 50) : (DARK ? '#141414' : '#ffffff'),
+    accent: P.color ? fade('#' + ((P.accent | 0) & 0xffffff).toString(16).padStart(6, '0')) : paper,
     // Mouths, sockets and other holes stay dark in both modes; teeth and marks on them use onHole.
     hole: fade(DARK ? '#050505' : '#1a1a1a'),
-    onHole: DARK ? '#f3f1ea' : '#ffffff',
+    onHole: fade(DARK ? '#f3f1ea' : '#ffffff'),
   };
 }
 
@@ -722,7 +721,7 @@ function drawChar(g, c, ps) {
   g.restore();
 }
 function ensureBack() {
-  const key = cv.width + 'x' + cv.height + '|' + layoutVer + '|' + Math.round(P.hue) + '|' + Math.round(P.color) + '|' + P.lines;
+  const key = cv.width + 'x' + cv.height + '|' + layoutVer + '|' + (P.accent | 0) + '|' + Math.round(P.color) + '|' + P.opacity;
   if (key === backKey && back) return false;
   backKey = key;
   pal = palette();
@@ -881,7 +880,7 @@ function applySettings(v) {
     const key = SLIDERS[i].key;
     if (typeof v[key] !== 'number' || v[key] === P[key]) continue;
     clampParam(key, v[key]);
-    if (key === 'hue' || key === 'color' || key === 'lines' || key === 'motion') dirty = true;    // Redraw once; no new layout
+    if (key === 'accent' || key === 'color' || key === 'opacity' || key === 'motion') dirty = true;    // Redraw once; no new layout
     else place = true;
   }
   if (place) layout();
