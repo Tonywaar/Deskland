@@ -550,6 +550,16 @@
               "step": 1,
               "default": 6,
               "format": "hue"
+            },
+            {
+              "key": "motion",
+              "label": "Animation",
+              "hint": "How often the doodles blink, glance, and hop. 0% keeps them still",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
             }
           ]
         }
@@ -609,6 +619,154 @@
               "step": 1,
               "default": 6,
               "format": "hue"
+            },
+            {
+              "key": "motion",
+              "label": "Animation",
+              "hint": "How often the doodles blink, glance, and hop. 0% keeps them still",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doodle-monsters",
+      "name": "Doodle Monsters Light",
+      "desc": "A packed crowd of original monster doodles on white paper: one-eyed brutes, mummies, aliens, bats, and screamers with sharp teeth. They stay off your icons",
+      "page": "doodle-monsters.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/doodle%20monsters%20light.webp?v=f337aa7a26) center / cover no-repeat, radial-gradient(circle at 22% 32%, #1a1a1a 0 16px, transparent 17px), radial-gradient(circle at 48% 58%, #1a1a1a 0 26px, transparent 27px), radial-gradient(circle at 74% 36%, #d8382a 0 12px, transparent 13px), radial-gradient(circle at 62% 78%, #1a1a1a 0 14px, transparent 15px), linear-gradient(#ffffff, #ffffff)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Icon gap",
+              "hint": "How far the monsters stay from your icons",
+              "min": 24,
+              "max": 160,
+              "step": 1,
+              "default": 72,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Monsters",
+          "params": [
+            {
+              "key": "size",
+              "label": "Monster size",
+              "hint": "Bigger monsters, or more and smaller ones packed together",
+              "min": 0.7,
+              "max": 1.6,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "color",
+              "label": "Color fills",
+              "hint": "Turn off for pure black-and-white line art",
+              "default": 1,
+              "options": ["Off", "On"]
+            },
+            {
+              "key": "hue",
+              "label": "Accent",
+              "hint": "One color for the accent parts on every monster",
+              "min": 0,
+              "max": 360,
+              "step": 1,
+              "default": 6,
+              "format": "hue"
+            },
+            {
+              "key": "motion",
+              "label": "Animation",
+              "hint": "How often the monsters blink, glance, and hop. 0% keeps them still",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doodle-monsters-dark",
+      "name": "Doodle Monsters Dark",
+      "desc": "The same monster crowd in pale ink on black paper",
+      "page": "doodle-monsters-dark.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/doodle%20monsters%20dark.webp?v=29199d6da6) center / cover no-repeat, radial-gradient(circle at 22% 32%, #f3f1ea 0 16px, transparent 17px), radial-gradient(circle at 48% 58%, #f3f1ea 0 26px, transparent 27px), radial-gradient(circle at 74% 36%, #ff8d7a 0 12px, transparent 13px), radial-gradient(circle at 62% 78%, #f3f1ea 0 14px, transparent 15px), linear-gradient(#141414, #141414)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Icon gap",
+              "hint": "How far the monsters stay from your icons",
+              "min": 24,
+              "max": 160,
+              "step": 1,
+              "default": 72,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Monsters",
+          "params": [
+            {
+              "key": "size",
+              "label": "Monster size",
+              "hint": "Bigger monsters, or more and smaller ones packed together",
+              "min": 0.7,
+              "max": 1.6,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "color",
+              "label": "Color fills",
+              "hint": "Turn off for pure black-and-white line art",
+              "default": 1,
+              "options": ["Off", "On"]
+            },
+            {
+              "key": "hue",
+              "label": "Accent",
+              "hint": "One color for the accent parts on every monster",
+              "min": 0,
+              "max": 360,
+              "step": 1,
+              "default": 6,
+              "format": "hue"
+            },
+            {
+              "key": "motion",
+              "label": "Animation",
+              "hint": "How often the monsters blink, glance, and hop. 0% keeps them still",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
             }
           ]
         }

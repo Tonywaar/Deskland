@@ -112,7 +112,7 @@
     "comingSoon": "Coming soon:",
     "purchaseTitle": "Get the Wallpaper edition",
     "purchaseTheme": "“{name}” is included in the Wallpaper edition.",
-    "purchaseMessage": "The preview includes Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, and Doodle Art Dark.",
+    "purchaseMessage": "The preview includes Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, Doodle Art Dark, Doodle Monsters Light, and Doodle Monsters Dark.",
     "purchaseLater": "Keep exploring",
     "purchaseWebsite": "Visit website"
   },
@@ -600,6 +600,10 @@
           "label": "Accent",
           "hint": "One color for the accent parts on every doodle",
           "unit": ""
+        },
+        "motion": {
+          "label": "Animation",
+          "hint": "How often the doodles blink, glance, and hop. 0% keeps them still"
         }
       }
     },
@@ -631,6 +635,80 @@
           "label": "Accent",
           "hint": "One color for the accent parts on every doodle",
           "unit": ""
+        },
+        "motion": {
+          "label": "Animation",
+          "hint": "How often the doodles blink, glance, and hop. 0% keeps them still"
+        }
+      }
+    },
+    "doodle-monsters": {
+      "name": "Doodle Monsters Light",
+      "desc": "A packed crowd of original monster doodles on white paper: one-eyed brutes, mummies, aliens, bats, and screamers with sharp teeth. They stay off your icons",
+      "groups": [
+        "Around icons",
+        "Monsters"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Icon gap",
+          "hint": "How far the monsters stay from your icons"
+        },
+        "size": {
+          "label": "Monster size",
+          "hint": "Bigger monsters, or more and smaller ones packed together"
+        },
+        "color": {
+          "label": "Color fills",
+          "hint": "Turn off for pure black-and-white line art",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "hue": {
+          "label": "Accent",
+          "hint": "One color for the accent parts on every monster",
+          "unit": ""
+        },
+        "motion": {
+          "label": "Animation",
+          "hint": "How often the monsters blink, glance, and hop. 0% keeps them still"
+        }
+      }
+    },
+    "doodle-monsters-dark": {
+      "name": "Doodle Monsters Dark",
+      "desc": "The same monster crowd in pale ink on black paper",
+      "groups": [
+        "Around icons",
+        "Monsters"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Icon gap",
+          "hint": "How far the monsters stay from your icons"
+        },
+        "size": {
+          "label": "Monster size",
+          "hint": "Bigger monsters, or more and smaller ones packed together"
+        },
+        "color": {
+          "label": "Color fills",
+          "hint": "Turn off for pure black-and-white line art",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "hue": {
+          "label": "Accent",
+          "hint": "One color for the accent parts on every monster",
+          "unit": ""
+        },
+        "motion": {
+          "label": "Animation",
+          "hint": "How often the monsters blink, glance, and hop. 0% keeps them still"
         }
       }
     },

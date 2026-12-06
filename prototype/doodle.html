@@ -4,10 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deskland · Doodle Art Light</title>
-<script>if(new URLSearchParams(location.search).has('dark')){document.documentElement.classList.add('dark');document.title='Deskland · Doodle Art Dark';}</script>
+<script>
+  (function () {
+    const q = new URLSearchParams(location.search), dark = q.has('dark');
+    if (dark) document.documentElement.classList.add('dark');
+    document.title = 'Deskland · ' + (q.get('set') === 'monsters' ? 'Doodle Monsters ' : 'Doodle Art ') + (dark ? 'Dark' : 'Light');
+  })();
+</script>
 <!--
   Deskland doodle theme. A packed crowd of original line doodles on paper, with confetti symbols in the gaps.
   Light is the default. doodle-dark.html adds dark=1: pale ink on black paper.
+  doodle-monsters.html adds set=monsters (Doodle Monsters), and doodle-monsters-dark.html adds both.
   The crowd stays clear of icons. Characters blink and glance, and one at a time hops in place.
 -->
 <style>
@@ -28,6 +35,7 @@
 </head>
 <body>
 <canvas id="art"></canvas>
+<script src="doodle-monsters.js"></script>
 <script src="doodle.js"></script>
 <script src="share.js"></script>
 </body>

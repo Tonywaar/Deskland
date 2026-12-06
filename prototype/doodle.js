@@ -4,26 +4,29 @@
    A packed crowd of original kawaii line characters in the style of hand-drawn doodle sheets:
    thick even outlines, white fills, cute faces, inner hatching, swirls and spots, confetti in the gaps.
    Light: black ink on white. Dark (?dark=1): pale ink on black. One accent hue tints the marked fills.
+   ?set=monsters swaps in the Doodle Monsters characters from doodle-monsters.js and a rougher confetti mix.
    The crowd packs every gap, overlapping like a sticker pile, and stays clear of the icons by `sigma`.
 
    Rendering (resident wallpaper, 30 fps on integrated graphics):
    - The whole crowd is painted once when the layout, size, or tint changes. Nothing is redrawn by default.
    - Paper and confetti live in a static back layer, so a small area can be repainted on its own.
    - Animation is local. An eye area repaints when a character blinks or glances, and one character
-     at a time hops in place. Each repaint clips to its area and redraws only the characters that touch it, back to front.
+     at a time hops in place. The motion setting makes these more or less frequent; at 0 nothing is drawn per frame. Each repaint clips to its area and redraws only the characters that touch it, back to front.
    - When icons move, the new crowd cross-fades in over the old picture. */
 
 const QS = new URLSearchParams(location.search);
 const WALL = QS.has('wallpaper');
 const PREVIEW = QS.has('preview');
 const DARK = QS.has('dark');
-const P = { sigma: 72, size: 1, color: 1, hue: 6, quality: 2, cap30: true };   // Keep public defaults equal to themes.json
+const MONSTERS = QS.get('set') === 'monsters';
+const P = { sigma: 72, size: 1, color: 1, hue: 6, motion: 1, quality: 2, cap30: true };   // Keep public defaults equal to themes.json
 const DEFAULTS = Object.assign({}, P);
 const SLIDERS = [
   { key: 'sigma', min: 24, max: 160 },
   { key: 'size', min: 0.7, max: 1.6 },
   { key: 'color', min: 0, max: 1 },      // Choice: 0 line art only, 1 color fills
   { key: 'hue', min: 0, max: 360 },
+  { key: 'motion', min: 0, max: 2 },      // How often characters blink, glance, and hop: 0 still, 1 normal, 2 twice as often
 ];
 // Same desktop grid as the other themes. share.js reads these only for the offline demo clip.
 const CELL_W = 76, CELL_H = 100, GRID_X0 = 4, GRID_Y0 = 6, TASKBAR = 48;
@@ -68,6 +71,9 @@ function palette() {
     paper: DARK ? '#141414' : '#ffffff',
     // Color fills off: every accent fill becomes paper, which leaves pure line art.
     accent: P.color ? hsl(P.hue, DARK ? 68 : 74, DARK ? 60 : 50) : (DARK ? '#141414' : '#ffffff'),
+    // Mouths, sockets and other holes stay dark in both modes; teeth and marks on them use onHole.
+    hole: DARK ? '#050505' : '#1a1a1a',
+    onHole: DARK ? '#f3f1ea' : '#ffffff',
   };
 }
 
@@ -196,7 +202,7 @@ function hand(g, x, y, s, ang) {
    Each one is drawn in a 256-unit box centred on (0, 0) and stays inside ±124.
    blink: eyes can blink. look: eyes have whites and glance around. eyes: eye area [x0, y0, x1, y1] for local repaints. */
 
-const KINDS = [
+const CUTE = [
   { name: 'ghost', blink: true, eyes: [-42, -26, 42, 8], draw(g, b) {
     tube(g, 16, () => { g.moveTo(60, 14); g.quadraticCurveTo(84, 8, 92, -14); });
     hand(g, 96, -22, 13, 0.4);
@@ -497,8 +503,14 @@ const KINDS = [
     blush(g, -56, 26); blush(g, 56, 26);
   } },
 ];
+const KINDS = MONSTERS && window.DOODLE_MONSTERS ? window.DOODLE_MONSTERS() : CUTE;
 
 /* ---------------------------------------------------------------- Confetti (CSS px, back layer) */
+
+// Confetti kinds per set: the cute sheet keeps hearts and smileys; the monster sheet trades them for
+// broken hearts, dollar signs, bones, skulls, pyramid eyes, and drips.
+const BIT_KINDS = MONSTERS ? [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20, 21, 22, 23, 24]
+  : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 
 function drawBit(g, b) {
   g.save();
@@ -529,6 +541,25 @@ function drawBit(g, b) {
     case 15: g.moveTo(3, -13); g.lineTo(-6, 2); g.lineTo(2, 2); g.lineTo(-3, 13); g.lineTo(8, -3); g.lineTo(0, -3); g.closePath(); stroke(g, w); break;
     case 16: circ(g, 0, 0, 10); stroke(g, w); dot(g, -3.5, -2.5, 1.8); dot(g, 3.5, -2.5, 1.8); g.beginPath(); g.moveTo(-5, 3); g.quadraticCurveTo(0, 8, 5, 3); stroke(g, w * 0.8); break;
     case 17: g.moveTo(-6, -8); g.lineTo(-6, 8); g.moveTo(0, -8); g.lineTo(0, 8); g.moveTo(6, -8); g.lineTo(6, 8); stroke(g, w); break;
+    case 19:                                                   // Broken heart
+      heartPath(g, 0, 0, 10); if (b.alt) { g.fillStyle = pal.accent; g.fill(); } stroke(g, w);
+      g.beginPath(); g.moveTo(0, -4); g.lineTo(-3, 1); g.lineTo(2, 4); g.lineTo(-1, 9); stroke(g, w * 0.85); break;
+    case 20:                                                   // Dollar sign
+      g.moveTo(6, -6); g.bezierCurveTo(2, -11, -8, -9, -7, -3); g.bezierCurveTo(-6, 2, 7, 0, 7, 5); g.bezierCurveTo(7, 11, -4, 11, -7, 6);
+      g.moveTo(0, -13); g.lineTo(0, 13); stroke(g, w); break;
+    case 21:                                                   // Bone
+      merge(g, 0, w, () => { rrect(g, -9, -2.5, 18, 5, 1); circ(g, -10, -3, 3.6); circ(g, -10, 3, 3.6); circ(g, 10, -3, 3.6); circ(g, 10, 3, 3.6); }); break;
+    case 22:                                                   // Small skull
+      merge(g, 0, w, () => { circ(g, 0, -2, 9); rrect(g, -5, 3, 10, 8, 2); });
+      dot(g, -3.5, -2, 2.6); dot(g, 3.5, -2, 2.6);
+      g.beginPath(); g.moveTo(-1.8, 7); g.lineTo(-1.8, 11); g.moveTo(1.8, 7); g.lineTo(1.8, 11); stroke(g, w * 0.7); break;
+    case 23:                                                   // Pyramid with an eye
+      g.moveTo(0, -12); g.lineTo(12, 9); g.lineTo(-12, 9); g.closePath(); stroke(g, w);
+      g.beginPath(); g.moveTo(-6, 2); g.quadraticCurveTo(0, -4, 6, 2); g.quadraticCurveTo(0, 8, -6, 2); stroke(g, w * 0.8);
+      dot(g, 0, 2, 1.9); break;
+    case 24:                                                   // Drip
+      g.moveTo(0, -11); g.quadraticCurveTo(10, 4, 0, 9); g.quadraticCurveTo(-10, 4, 0, -11);
+      g.fillStyle = b.alt ? pal.accent : pal.ink; g.fill(); stroke(g, w); break;
     default:                                                   // Five-point star outline
       for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 5 : 12; if (i) g.lineTo(Math.cos(a) * r, Math.sin(a) * r); else g.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
       g.closePath(); if (b.alt) { g.fillStyle = pal.accent; g.fill(); } stroke(g, w);
@@ -639,7 +670,7 @@ function layout() {
       const x = (gx + hash(gx, gy, 21)) * bs, y = (gy + hash(gx, gy, 22)) * bs;
       const s = 10 + hash(gx, gy, 23) * 12;
       if (!clearOfIcons(x, y, s * 0.6 + P.sigma * 0.6)) continue;
-      bits.push({ x, y, s, kind: (hash(gx, gy, 24) * 19) | 0, rot: (hash(gx, gy, 25) - 0.5) * 1.6, alt: hash(gx, gy, 26) > 0.6 });
+      bits.push({ x, y, s, kind: BIT_KINDS[(hash(gx, gy, 24) * BIT_KINDS.length) | 0], rot: (hash(gx, gy, 25) - 0.5) * 1.6, alt: hash(gx, gy, 26) > 0.6 });
     }
   }
   layoutVer++;
@@ -650,14 +681,17 @@ function commit() { layout(); }
 
 /* ---------------------------------------------------------------- Painting */
 
+// motion scales how often things happen, not how fast: a blink and a hop keep their own length.
 function poseAt(i, c, t, ps) {
   ps.blink = false; ps.li = 0; ps.dy = 0; ps.rot = 0;
-  if (!paused) {
+  const m = P.motion;
+  if (!paused && m > 0) {
     const K = KINDS[c.kind];
-    if (K.blink) ps.blink = ((t + c.bp) % c.be) < 0.15;
-    if (K.look) ps.li = (hash(i, Math.floor((t + c.lp) / c.le), 41) * LOOKS.length) | 0;
-    // One character at a time hops and wiggles in place.
-    const s = Math.floor(t / HOP_EVERY), u = (t - s * HOP_EVERY) / HOP_LEN;
+    if (K.blink) ps.blink = ((t + c.bp) % Math.max(0.6, c.be / m)) < 0.15;
+    if (K.look) ps.li = (hash(i, Math.floor((t + c.lp) / Math.max(0.8, c.le / m)), 41) * LOOKS.length) | 0;
+    // One character at a time hops and wiggles in place. Hops never overlap, so the busiest setting still has one at a time.
+    const every = Math.max(HOP_LEN + 0.15, HOP_EVERY / m);
+    const s = Math.floor(t / every), u = (t - s * every) / HOP_LEN;
     if (u < 1 && ((hash(s, 7, 97) * crowd.length) | 0) === i) {
       const a = 1 - u;
       ps.dy = -Math.abs(Math.sin(u * Math.PI * 3)) * 7 * a;
@@ -797,6 +831,8 @@ function frame(now) {
   lastT = now;
   animMs = now;
   frameN++;
+  // Still crowd (motion 0): nothing moves, so skip the frame unless something changed or a cross-fade is running.
+  if (P.motion <= 0 && !dirty && !fade) return;
   dirty = false;
   draw(now);
 }
@@ -835,7 +871,7 @@ function applySettings(v) {
     const key = SLIDERS[i].key;
     if (typeof v[key] !== 'number' || v[key] === P[key]) continue;
     clampParam(key, v[key]);
-    if (key === 'hue' || key === 'color') dirty = true;    // The back layer key includes hue and color
+    if (key === 'hue' || key === 'color' || key === 'motion') dirty = true;    // Redraw once; motion needs no new layout
     else place = true;
   }
   if (place) layout();
