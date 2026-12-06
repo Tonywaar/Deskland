@@ -601,6 +601,10 @@
           "hint": "One color for the accent parts on every doodle",
           "unit": ""
         },
+        "lines": {
+          "label": "Line opacity",
+          "hint": "How strong the outlines on the doodles are. Lower it for a softer, lighter look"
+        },
         "motion": {
           "label": "Animation",
           "hint": "How often the doodles blink, glance, and hop. 0% keeps them still"
@@ -635,6 +639,10 @@
           "label": "Accent",
           "hint": "One color for the accent parts on every doodle",
           "unit": ""
+        },
+        "lines": {
+          "label": "Line opacity",
+          "hint": "How strong the outlines on the doodles are. Lower it for a softer, lighter look"
         },
         "motion": {
           "label": "Animation",
@@ -671,6 +679,10 @@
           "hint": "One color for the accent parts on every monster",
           "unit": ""
         },
+        "lines": {
+          "label": "Line opacity",
+          "hint": "How strong the outlines on the monsters are. Lower it for a softer, lighter look"
+        },
         "motion": {
           "label": "Animation",
           "hint": "How often the monsters blink, glance, and hop. 0% keeps them still"
@@ -705,6 +717,10 @@
           "label": "Accent",
           "hint": "One color for the accent parts on every monster",
           "unit": ""
+        },
+        "lines": {
+          "label": "Line opacity",
+          "hint": "How strong the outlines on the monsters are. Lower it for a softer, lighter look"
         },
         "motion": {
           "label": "Animation",

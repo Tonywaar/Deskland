@@ -552,6 +552,16 @@
               "format": "hue"
             },
             {
+              "key": "lines",
+              "label": "Line opacity",
+              "hint": "How strong the outlines on the doodles are. Lower it for a softer, lighter look",
+              "min": 0.2,
+              "max": 1,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
               "key": "motion",
               "label": "Animation",
               "hint": "How often the doodles blink, glance, and hop. 0% keeps them still",
@@ -619,6 +629,16 @@
               "step": 1,
               "default": 6,
               "format": "hue"
+            },
+            {
+              "key": "lines",
+              "label": "Line opacity",
+              "hint": "How strong the outlines on the doodles are. Lower it for a softer, lighter look",
+              "min": 0.2,
+              "max": 1,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
             },
             {
               "key": "motion",
@@ -690,6 +710,16 @@
               "format": "hue"
             },
             {
+              "key": "lines",
+              "label": "Line opacity",
+              "hint": "How strong the outlines on the monsters are. Lower it for a softer, lighter look",
+              "min": 0.2,
+              "max": 1,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
               "key": "motion",
               "label": "Animation",
               "hint": "How often the monsters blink, glance, and hop. 0% keeps them still",
@@ -757,6 +787,16 @@
               "step": 1,
               "default": 6,
               "format": "hue"
+            },
+            {
+              "key": "lines",
+              "label": "Line opacity",
+              "hint": "How strong the outlines on the monsters are. Lower it for a softer, lighter look",
+              "min": 0.2,
+              "max": 1,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
             },
             {
               "key": "motion",
