@@ -113,7 +113,7 @@
     "comingSoon": "Coming soon:",
     "purchaseTitle": "Get the Wallpaper edition",
     "purchaseTheme": "“{name}” is included in the Wallpaper edition.",
-    "purchaseMessage": "The preview includes Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, Doodle Art Dark, Doodle Monsters Light, and Doodle Monsters Dark.",
+    "purchaseMessage": "The preview includes Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, Doodle Art Dark, Doodle Monsters Light, Doodle Monsters Dark, and Tiny Spiders.",
     "purchaseLater": "Keep exploring",
     "purchaseWebsite": "Visit website"
   },
@@ -722,6 +722,69 @@
         "motion": {
           "label": "Animation",
           "hint": "How often the monsters blink, glance, and hop. 0% keeps them still"
+        }
+      }
+    },
+    "spiders": {
+      "name": "Tiny Spiders",
+      "desc": "A living terrarium: tiny spiders spin webs between your icons, catch passing bugs, tidy up, and move on",
+      "groups": [
+        "Around icons",
+        "Spiders",
+        "Surroundings"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Icon gap",
+          "hint": "How far the spiders stay from your icons"
+        },
+        "spiders": {
+          "label": "Spiders",
+          "hint": "The most spiders on the desktop at once. They arrive one at a time"
+        },
+        "look": {
+          "label": "Look",
+          "hint": "Cute gives them round fluffy bodies, short legs, and friendly faces",
+          "options": [
+            "Natural",
+            "Cute"
+          ]
+        },
+        "size": {
+          "label": "Spider size",
+          "hint": "Size of the spiders and bugs. Webs keep their size"
+        },
+        "pace": {
+          "label": "Building speed",
+          "hint": "How fast webs go up and how soon the next spider arrives"
+        },
+        "cursor": {
+          "label": "Notice the cursor",
+          "hint": "Spiders look at a slow cursor and run from a fast one, and webs tremble when you brush them. It never blocks clicks",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "tear": {
+          "label": "Selection tears webs",
+          "hint": "Drag a selection rectangle across a web to tear it. Small holes get mended, big ones make the spider start over",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "bugs": {
+          "label": "Bugs",
+          "hint": "How many gnats, moths, beetles, and fireflies pass by. 0% sends none"
+        },
+        "silk": {
+          "label": "Web visibility",
+          "hint": "Fainter or clearer silk"
+        },
+        "paper": {
+          "label": "Wall color",
+          "hint": "Pick any color. Silk and spiders adjust to stay visible"
         }
       }
     },

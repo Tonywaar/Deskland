@@ -6,7 +6,7 @@ Deskland is a Windows adaptive wallpaper. A WebView2 window sits under the real 
 
 This repo is **Deskland Preview**. The app UI, comments, and docs are English only. There is no zh-CN locale. Strings in `themes.json` are English.
 
-Free ready themes: `beach`, `meadow`, `meadow-night`, `beach-night`, `worldmap`, `worldmap-dark`, `forest`, `forest-night`, `doodle`, `doodle-dark`, `doodle-monsters`, and `doodle-monsters-dark`. Locked catalog entries stay in `themes.json` with no `page` and no `groups`, and the settings list does not show them.
+Free ready themes: `beach`, `meadow`, `meadow-night`, `beach-night`, `worldmap`, `worldmap-dark`, `forest`, `forest-night`, `doodle`, `doodle-dark`, `doodle-monsters`, `doodle-monsters-dark`, and `spiders`. Locked catalog entries stay in `themes.json` with no `page` and no `groups`, and the settings list does not show them.
 
 ## Layout
 
@@ -164,6 +164,7 @@ Host / parent → theme, JSON strings:
 | `reset` | optional `v` | Apply `Object.assign({}, DEFAULTS, v)` |
 | `icons` | `vis` bool, `r` array of `[l,t,r,b]` | Icon rects in **physical pixels**, origin at the wallpaper screen. `vis: false` means no icons |
 | `pause` | `v` bool | Wallpaper only. Preview forces `paused = false` |
+| `pointer` | `on` bool, `down` bool, `x`, `y` | Only after the theme posts `pointer\|1` (position) or `pointer\|2` (position and desktop drags); `pointer\|0` stops it. Physical pixels, at most every 50 ms (30 ms during a drag), only on a change. `on: false` when a window covers the desktop there. `down` is true only at level 2, while the left button is held after a press on the bare desktop, and then `x` and `y` stay valid even with `on: false`. Not sent while paused |
 | `snapshot` | none | From host via `share.js`. Reply `snapshot\|thumbDataUrl\|pngDataUrl` or `snapshot\|error\|message` |
 | `record` | none | From host via `share.js`. Progress `recprogress\|0.00`. Done `record\|mime\|poster\|video` |
 

@@ -1117,7 +1117,7 @@ class SettingsForm : Form
 class WallpaperForm : Form
 {
     readonly WebView2 web;
-    readonly System.Windows.Forms.Timer iconTimer, fgTimer;
+    readonly System.Windows.Forms.Timer iconTimer, fgTimer, pointerTimer;
     readonly string pageDir;
     readonly IconReader reader = new IconReader();
     Rectangle screen;
@@ -1158,6 +1158,9 @@ class WallpaperForm : Form
         fgTimer = new System.Windows.Forms.Timer();
         fgTimer.Interval = 500;
         fgTimer.Tick += delegate { PollForeground(); };
+        pointerTimer = new System.Windows.Forms.Timer();
+        pointerTimer.Interval = 50;
+        pointerTimer.Tick += delegate { PollPointer(); };
     }
 
     public void SetManualPause(bool v) { manualPause = v; PollForeground(); }
@@ -1253,6 +1256,7 @@ class WallpaperForm : Form
     public void LoadPage(string newPage)
     {
         page = newPage;
+        SetPointer(0);
         if (web.CoreWebView2 == null) return;
         try { web.CoreWebView2.Navigate(PageUrl); }
         catch (InvalidOperationException ex) { WebDead(ex); }
@@ -1290,6 +1294,8 @@ class WallpaperForm : Form
                 if (msg != null && msg.StartsWith("snapshot|")) { OnSnapshot(msg); return; }
                 if (msg != null && msg.StartsWith("recprogress|")) { if (RecordProgress != null) RecordProgress(msg.Substring(12)); return; }
                 if (msg != null && msg.StartsWith("record|")) { OnRecord(msg); return; }
+                if (msg != null && msg.StartsWith("pointer|")) { SetPointer(msg == "pointer|2" ? 2 : msg == "pointer|1" ? 1 : 0); return; }
+                SetPointer(0);                                              // A new page starts without pointer reports and asks again if it wants them
                 if (SettingsJson != null) core.PostWebMessageAsString(SettingsJson());
                 lastIcons = ""; lastPause = -1; PollIcons(); PollForeground();
             };
@@ -1501,8 +1507,60 @@ class WallpaperForm : Form
         int p = pause ? 1 : 0;
         if (p == lastPause) return;
         lastPause = p;
+        UpdatePointerTimer();
         Post("{\"t\":\"pause\",\"v\":" + (pause ? "true" : "false") + "}");
         Log.Write(pause ? "Paused (a window is maximized / full screen, or pause is manual)" + (pauseBy == "" ? "" : ", foreground window class " + pauseBy) : "Resumed");
+    }
+
+    // ---------------------------------------------------------------- Pointer position, only for a theme that asks for it
+    // Reads the position on a timer. There is no mouse hook and no input reaches the wallpaper, so clicks and drags stay with the desktop.
+    // Nothing is reported while paused, or while any window covers the desktop at that point.
+    // Level 2 also tells the page that the left button is held after a press on the bare desktop, so it can follow the selection rectangle.
+    // Such a drag is followed to its end, also under a window or past the screen edge, because the rectangle goes there too.
+    int pointerLevel;                                   // 0 off, 1 position, 2 position and desktop drags
+    bool pointerOn, pointerDown, buttonWas;
+    Native.POINT pointerAt;
+    void SetPointer(int level) { pointerLevel = level; UpdatePointerTimer(); }
+    void UpdatePointerTimer()
+    {
+        bool run = pointerLevel > 0 && lastPause != 1 && !shuttingDown;
+        if (run == pointerTimer.Enabled) return;
+        pointerOn = pointerDown = false;
+        buttonWas = true;                               // A button that is already held did not start on the desktop as far as we know
+        pointerTimer.Interval = 50;
+        pointerTimer.Enabled = run;
+    }
+    static bool LeftButtonHeld()
+    {
+        int key = Native.GetSystemMetrics(23 /* SM_SWAPBUTTON */) != 0 ? 2 : 1;      // Physical button behind the primary click
+        return (Native.GetAsyncKeyState(key) & 0x8000) != 0;
+    }
+    void PollPointer()
+    {
+        if (web.CoreWebView2 == null) return;
+        Native.POINT p;
+        if (!Native.GetCursorPos(out p)) return;
+        bool on = screen.Contains(p.X, p.Y) && OverDesktop(p);
+        bool held = pointerLevel > 1 && LeftButtonHeld();
+        bool down = held && (pointerDown || (on && !buttonWas));
+        buttonWas = held;
+        if (on == pointerOn && down == pointerDown && (!(on || down) || (p.X == pointerAt.X && p.Y == pointerAt.Y))) return;
+        if (down != pointerDown) pointerTimer.Interval = down ? 30 : 50;             // The rectangle should keep up with the hand
+        pointerOn = on;
+        pointerDown = down;
+        pointerAt = p;
+        Post("{\"t\":\"pointer\",\"on\":" + (on ? "true" : "false") + ",\"down\":" + (down ? "true" : "false")
+            + ",\"x\":" + (on || down ? p.X - screen.X : 0) + ",\"y\":" + (on || down ? p.Y - screen.Y : 0) + "}");
+    }
+    static bool OverDesktop(Native.POINT p)
+    {
+        IntPtr h = Native.WindowFromPoint(p);
+        if (h == IntPtr.Zero) return false;
+        IntPtr root = Native.GetAncestor(h, 2 /* GA_ROOT */);
+        var cls = new StringBuilder(64);
+        Native.GetClassName(root == IntPtr.Zero ? h : root, cls, 64);
+        string c = cls.ToString();
+        return c == "Progman" || c == "WorkerW";
     }
 
     // ---------------------------------------------------------------- Exit: detach the window and let Explorer redraw the original wallpaper
@@ -1510,7 +1568,7 @@ class WallpaperForm : Form
     {
         if (shuttingDown) return;
         shuttingDown = true;
-        iconTimer.Stop(); fgTimer.Stop();
+        iconTimer.Stop(); fgTimer.Stop(); pointerTimer.Stop();
         reader.Dispose();
         IntPtr parent = parentHwnd;
         try { web.Dispose(); } catch { }
@@ -1524,7 +1582,7 @@ class WallpaperForm : Form
     protected override void OnHandleDestroyed(EventArgs e)
     {
         if (winEventHook != IntPtr.Zero) { Native.UnhookWinEvent(winEventHook); winEventHook = IntPtr.Zero; }
-        iconTimer.Stop(); fgTimer.Stop();
+        iconTimer.Stop(); fgTimer.Stop(); pointerTimer.Stop();
         reader.Dispose();
         base.OnHandleDestroyed(e);
     }
@@ -1635,6 +1693,11 @@ static class Native
     [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr h, int index);
     [DllImport("user32.dll")] public static extern int SetWindowLong(IntPtr h, int index, int value);
     [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    [DllImport("user32.dll")] public static extern bool GetCursorPos(out POINT p);
+    [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);
+    [DllImport("user32.dll")] public static extern int GetSystemMetrics(int index);
+    [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT p);
+    [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr h, uint flags);
     [DllImport("user32.dll")] public static extern bool ScreenToClient(IntPtr h, ref POINT p);
     [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
     [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr h);

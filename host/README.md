@@ -26,6 +26,7 @@ The build script uses the C# compiler shipped with Windows and downloads a pinne
 
 - Themes come from `prototype/themes.json`. Only themes with status `ready` are loaded.
 - Desktop icon positions are checked every 400ms. The theme page is notified only when they change.
+- A theme can ask for the pointer position. It is then read every 50ms, only while the bare desktop is under the pointer and the wallpaper is not paused. A theme can also ask for drags that start on the bare desktop, to follow the selection rectangle. There is no mouse hook, and clicks never reach the wallpaper.
 - Animation pauses when a foreground window is maximized or full screen. Starting the wallpaper does not steal focus. The host window itself, invisible windows, and cloaked windows do not trigger pause. The tray can pause and resume manually. The settings page refreshes its cache by program version. Thumbnails use embedded images and real `<img>` tags.
 - Windows 11 24H2 and later use a layered Progman child window. Earlier systems use WorkerW.
 - Coverage is the primary monitor only. A system wallpaper slideshow or Windows Spotlight change can flash briefly.

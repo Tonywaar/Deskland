@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deskland · Tiny Spiders</title>
+<!--
+  Deskland spiders theme. A quiet terrarium on a plain wall: a few tiny spiders walk in, spin webs between the
+  icons and the screen edges, catch passing bugs, take their webs down again, and leave.
+  spiders-world.js holds the room around the icons, paths, and web shapes. spiders.js holds behavior and drawing.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #4f6663; }
+  #art { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  #ghosts { position: fixed; inset: 0; pointer-events: none; display: none; }
+  body.preview #ghosts { display: block; }
+  .ghost { position: absolute; }
+  .ghost i { position: absolute; left: 50%; top: 4px; width: 48px; height: 48px; margin-left: -24px; border-radius: 9px;
+    background: rgba(255,255,255,.14); box-shadow: 0 0 0 1px rgba(255,255,255,.34); }
+  .ghost b { position: absolute; left: 14%; right: 14%; top: 60px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.26); }
+</style>
+</head>
+<body>
+<canvas id="art"></canvas>
+<script src="spiders-world.js"></script>
+<script src="spiders.js"></script>
+<script src="share.js"></script>
+</body>
+</html>

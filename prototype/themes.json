@@ -813,6 +813,124 @@
       ]
     },
     {
+      "id": "spiders",
+      "name": "Tiny Spiders",
+      "desc": "A living terrarium: tiny spiders spin webs between your icons, catch passing bugs, tidy up, and move on",
+      "page": "spiders.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/tiny%20spiders.webp?v=23ecf18fb6) center / cover no-repeat, radial-gradient(circle at 70% 40%, #20262a 0 7px, transparent 8px), repeating-radial-gradient(circle at 70% 40%, transparent 0 8px, rgba(240,246,248,0.4) 8px 9px, transparent 9px 10px), linear-gradient(135deg, #64807c, #3d504e)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Icon gap",
+              "hint": "How far the spiders stay from your icons",
+              "min": 8,
+              "max": 60,
+              "step": 1,
+              "default": 14,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Spiders",
+          "params": [
+            {
+              "key": "spiders",
+              "label": "Spiders",
+              "hint": "The most spiders on the desktop at once. They arrive one at a time",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "default": 3
+            },
+            {
+              "key": "look",
+              "label": "Look",
+              "hint": "Cute gives them round fluffy bodies, short legs, and friendly faces",
+              "default": 1,
+              "options": ["Natural", "Cute"]
+            },
+            {
+              "key": "size",
+              "label": "Spider size",
+              "hint": "Size of the spiders and bugs. Webs keep their size",
+              "min": 0.7,
+              "max": 1.8,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "pace",
+              "label": "Building speed",
+              "hint": "How fast webs go up and how soon the next spider arrives",
+              "min": 0.5,
+              "max": 4,
+              "step": 0.25,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "cursor",
+              "label": "Notice the cursor",
+              "hint": "Spiders look at a slow cursor and run from a fast one, and webs tremble when you brush them. It never blocks clicks",
+              "default": 1,
+              "options": ["Off", "On"]
+            },
+            {
+              "key": "tear",
+              "label": "Selection tears webs",
+              "hint": "Drag a selection rectangle across a web to tear it. Small holes get mended, big ones make the spider start over",
+              "default": 0,
+              "options": ["Off", "On"]
+            }
+          ]
+        },
+        {
+          "name": "Surroundings",
+          "params": [
+            {
+              "key": "bugs",
+              "label": "Bugs",
+              "hint": "How many gnats, moths, beetles, and fireflies pass by. 0% sends none",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
+              "key": "silk",
+              "label": "Web visibility",
+              "hint": "Fainter or clearer silk",
+              "min": 0.2,
+              "max": 1,
+              "step": 0.05,
+              "default": 0.7,
+              "format": "percent"
+            },
+            {
+              "key": "paper",
+              "label": "Wall color",
+              "hint": "Pick any color. Silk and spiders adjust to stay visible",
+              "min": 0,
+              "max": 16777215,
+              "step": 1,
+              "default": 5203555,
+              "format": "color",
+              "presets": [5203555, 5069426, 7035494, 8023900, 2896182, 15328472]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pinkforest",
       "name": "Pink Forest",
       "desc": "A watercolor forest: translucent pink treetops on fine ink trunks",
