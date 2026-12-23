@@ -4,7 +4,7 @@
 
 Deskland turns the space around your icons into a living landscape. Move, add or remove an icon and the scenery quietly reshapes around it — in real time, without AI, an account or an API key.
 
-This is the **free, open-source Preview**, not a time-limited trial. It includes thirteen free themes — Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, Doodle Art Dark, Doodle Monsters Light, Doodle Monsters Dark, and Tiny Spiders — plus the Windows host, settings, and sharing tools.
+This is the **free, open-source Preview**, not a time-limited trial. It includes twenty-one free themes — Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, Doodle Art Dark, Doodle Monsters Light, Doodle Monsters Dark, Tiny Spiders, Zen Garden, Circuit Board, Constellations, Rainy Window, Tiny Railway, Night Railway, Ant Colony, and Night Ant Colony — plus the Windows host, settings, and sharing tools.
 
 [Official website](https://deskland.app) · [Features](#features) · [Build from source](#build-from-source)
 
@@ -23,14 +23,14 @@ Meadow and Beach are included in Preview. Maldives is shown as a locked-theme pr
 | ![Beach theme](prototype/thumbs/beach.webp) | ![Meadow theme](prototype/thumbs/meadow.webp) |
 | Turquoise waves, kayaks, seabirds and coconut palms. | Drifting clouds and shadows, a boy flying a kite and a little black cat. |
 
-Night Beach and Night Meadow are the night palettes of those two themes. Forest is the same gouache woods as the [forest prototype](https://deskland.app/demo/forest): icons sit in a clearing, trees sway around it, and birds stay in the woods. Night Forest is that same woods after dark, with no moon. Old Map is a parchment map, the same scene as the [worldmap prototype](https://deskland.app/demo/worldmap): icons become sea, towns are linked by dotted roads, and wagons and ships travel between the towns. Dark Map is that same chart on dark paper with pale ink. Doodle Art Light fills the gaps with original line doodles that stay off the icons. Doodle Art Dark is the same set in pale ink on black paper. Doodle Monsters Light and Dark use the same doodle page with a rougher crowd of original monsters: one-eyed brutes, mummies, aliens, bats, and screamers with sharp teeth. Tiny Spiders starts as a clean wall. Over the next minutes a few small spiders walk in, spin webs between your icons and the screen edges, catch passing bugs, take the webs down again, and leave for the next one. Moving an icon onto a web breaks it. The spiders are round and fluffy by default; the Look setting switches to a natural style.
+Night Beach and Night Meadow are the night palettes of those two themes. Forest is the same gouache woods as the [forest prototype](https://deskland.app/demo/forest): icons sit in a clearing, trees sway around it, and birds stay in the woods. Night Forest is that same woods after dark, with no moon. Old Map is a parchment map, the same scene as the [worldmap prototype](https://deskland.app/demo/worldmap): icons become sea, towns are linked by dotted roads, and wagons and ships travel between the towns. Dark Map is that same chart on dark paper with pale ink. Doodle Art Light fills the gaps with original line doodles that stay off the icons. Doodle Art Dark is the same set in pale ink on black paper. Doodle Monsters Light and Dark use the same doodle page with a rougher crowd of original monsters: one-eyed brutes, mummies, aliens, bats, and screamers with sharp teeth. Tiny Spiders starts as a clean wall. Over the next minutes a few small spiders walk in, spin webs between your icons and the screen edges, catch passing bugs, take the webs down again, and leave for the next one. Moving an icon onto a web breaks it. The spiders are round and fluffy by default; the Look setting switches to a natural style. Zen Garden puts your icons on moss islands in raked sand. Circuit Board turns each icon into a chip and routes copper traces between them. Constellations draws original star figures in the gaps. Rainy Window lets drops flow around your icons, with city lights behind the glass. Tiny Railway runs toy trains around your icons. Ant Colony makes your icons the chambers of a busy nest. Night Railway and Night Ant Colony are those two after dark, lit by lamps, headlights, and fireflies.
 
 The settings list hides locked themes. **Their page code, parameters, and implementation are not included.**
 
 ## Features
 
 - **Adaptive scenery:** uses the real positions of desktop icons and transitions smoothly when they move.
-- **Thirteen free themes:** Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, Doodle Art Dark, Doodle Monsters Light, Doodle Monsters Dark, and Tiny Spiders. Their settings are included and saved between sessions. Locked themes stay out of the settings list.
+- **Twenty-one free themes:** Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, Doodle Art Dark, Doodle Monsters Light, Doodle Monsters Dark, Tiny Spiders, Zen Garden, Circuit Board, Constellations, Rainy Window, Tiny Railway, Night Railway, Ant Colony, and Night Ant Colony. Their settings are included and saved between sessions. Locked themes stay out of the settings list.
 - **Made for the desktop:** tray controls, startup on sign-in and automatic pause when a window is maximized or full-screen.
 - **Private sharing:** image and animation exports use sample icons and color blocks, never a screenshot of your desktop or real file names.
 - **Independent installation:** Preview uses its own install directory, settings, startup entry and instance identity, so it can coexist with other Deskland builds.
@@ -100,6 +100,8 @@ The installer targets the current user's `Programs\Deskland Preview` directory a
 | `prototype/forest.html` | Forest theme. `forest-night.html` adds `night=1` |
 | `prototype/doodle.html` | Doodle Art theme. `doodle-dark.html` adds `dark=1`; `doodle-monsters.html` and `doodle-monsters-dark.html` add `set=monsters` (characters in `doodle-monsters.js`) |
 | `prototype/spiders.html` | Tiny Spiders theme. `spiders-world.js` holds paths and web shapes, `spiders.js` holds behavior and drawing |
+| `prototype/scene-kit.js` | Shared frame loop, layout helpers, and host bridge of the six themes below |
+| `prototype/zen.html`, `circuit.html`, `stars.html`, `rain.html`, `railway.html`, `ants.html` | Zen Garden, Circuit Board, Constellations, Rainy Window, Tiny Railway, and Ant Colony. Each has its scene in the `.js` file of the same name. `railway-night.html` and `ants-night.html` add `night=1` |
 | `prototype/settings.html` | Settings interface |
 | `prototype/themes.json` | English free-theme definitions and locked-theme display metadata |
 | `prototype/share.js` | Privacy-preserving image and animation sharing |
