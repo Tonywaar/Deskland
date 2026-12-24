@@ -48,15 +48,15 @@ $WebView2Bootstrapper = [IO.Path]::GetFullPath($WebView2Bootstrapper)
 $sources = @('.gitattributes', '.gitignore', 'AGENTS.md', 'LICENSE', 'NOTICE', 'README.md', 'THIRD_PARTY_NOTICES.md', 'TRADEMARKS.md',
     'host\DesktopHost.cs', 'host\Themes.cs', 'host\DesklandPreview.ico', 'host\README.md', 'host\app.manifest', 'host\build.ps1', 'host\inspect.ps1',
     'tools\build-installer.ps1', 'tools\installer.nsi', 'tools\version.json')
-$themeFiles = @('flat.html', 'meadow.html', 'beach-night.html', 'meadow-night.html', 'worldmap.html', 'worldmap.js', 'worldmap-rivers.js', 'worldmap-trade.js', 'worldmap-dark.html', 'forest.html', 'forest.js', 'forest-night.html', 'doodle.html', 'doodle.js', 'doodle-dark.html', 'doodle-monsters.js', 'doodle-monsters.html', 'doodle-monsters-dark.html', 'spiders.html', 'spiders-world.js', 'spiders.js', 'scene-kit.js', 'zen.html', 'zen.js', 'circuit.html', 'circuit.js', 'stars.html', 'stars.js', 'rain.html', 'rain.js', 'railway.html', 'railway.js', 'railway-night.html', 'ants.html', 'ants.js', 'ants-night.html', 'settings.html', 'thumbs-data.js', 'share.js', 'serve.mjs', 'themes.json', 'beach-palms.js', 'meadow-boy.js', 'meadow-cat.js',
+$themeFiles = @('flat.html', 'meadow.html', 'beach-night.html', 'meadow-night.html', 'worldmap.html', 'worldmap.js', 'worldmap-rivers.js', 'worldmap-trade.js', 'worldmap-dark.html', 'forest.html', 'forest.js', 'forest-night.html', 'doodle.html', 'doodle.js', 'doodle-dark.html', 'doodle-monsters.js', 'doodle-monsters.html', 'doodle-monsters-dark.html', 'spiders.html', 'spiders-world.js', 'spiders.js', 'scene-kit.js', 'zen.html', 'zen.js', 'circuit.html', 'circuit.js', 'stars.html', 'stars.js', 'rain.html', 'rain.js', 'snow.html', 'snow.js', 'snow-life.js', 'railway.html', 'railway.js', 'railway-night.html', 'ants.html', 'ants.js', 'ants-night.html', 'settings.html', 'thumbs-data.js', 'share.js', 'serve.mjs', 'themes.json', 'beach-palms.js', 'meadow-boy.js', 'meadow-cat.js',
     'i18n\en.json', 'thumbs\beach.webp', 'thumbs\meadow.webp',
     'assets\beach-coconut-palm-v2.png', 'assets\beach-coconut-palm-curved.png', 'assets\beach-coconut-palm-airy.png', 'assets\beach-coconut-palm-windswept.png', 'assets\beach-coconut-palm-arch.png',
     'assets\meadow-black-kitten.png', 'assets\meadow-kite-boy-level-face.png', 'assets\meadow-kite-boy-diagonal-run.png')
 $themes = (Get-Content -LiteralPath (Join-Path $root 'prototype\themes.json') -Raw -Encoding UTF8 | ConvertFrom-Json).themes
 $ready = @($themes | Where-Object { $_.status -eq 'ready' })
 $locked = @($themes | Where-Object { $_.locked -eq $true })
-if ($themes.Count -ne 30 -or $ready.Count -ne 21 -or $locked.Count -ne 9 -or (($ready.id | Sort-Object) -join ',' -ne 'ants,ants-night,beach,beach-night,circuit,doodle,doodle-dark,doodle-monsters,doodle-monsters-dark,forest,forest-night,meadow,meadow-night,railway,railway-night,rain,spiders,stars,worldmap,worldmap-dark,zen')) {
-    throw 'Expected twenty-one usable themes and nine locked preview cards'
+if ($themes.Count -ne 31 -or $ready.Count -ne 22 -or $locked.Count -ne 9 -or (($ready.id | Sort-Object) -join ',' -ne 'ants,ants-night,beach,beach-night,circuit,doodle,doodle-dark,doodle-monsters,doodle-monsters-dark,forest,forest-night,meadow,meadow-night,railway,railway-night,rain,snow,spiders,stars,worldmap,worldmap-dark,zen')) {
+    throw 'Expected twenty-two usable themes and nine locked preview cards'
 }
 foreach ($theme in $locked) {
     if ($theme.page -or $theme.groups) { throw 'Locked themes must not contain page source or settings' }

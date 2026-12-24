@@ -204,6 +204,8 @@
   .opts button { flex: 1; min-width: 0; padding: 6px 3px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; }
   .opts button:hover { background: var(--accent-soft); }
   .opts button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .opts .act { font-weight: 600; color: var(--text, inherit); }
+  .opts .act:active { background: var(--accent); color: var(--accent-ink); }
   .track { position: relative; }
   input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 2px 0 0; background: transparent; cursor: pointer; }
   input[type=range]:focus { outline: none; }
@@ -471,6 +473,7 @@ function localizeRegistry() {
         p.hint = q(y => y.hint) ?? p.hint;
         p.options = q(y => y.options) ?? p.options;
         p.unit = q(y => y.unit) ?? p.unit;
+        p.button = q(y => y.button) ?? p.button;
       }
     });
   }
@@ -534,6 +537,7 @@ function colorControl(p, v) {
 }
 function valuesOf(theme) { return Object.assign(defaultsOf(theme), state.params[theme.id] || {}); }
 function fmt(p, v) {
+  if (p.format === 'button') return '';
   if (p.options) return p.options[v] || '';
   if (p.format === 'times') return '×' + v.toFixed(2);
   if (p.format === 'percent') return Math.round(v * 100) + '%';
@@ -703,13 +707,13 @@ function renderControls() {
   $('controls').innerHTML = theme.groups.map(g => `
     <div class="group"><h3>${g.name}</h3>
       ${g.params.map(p => `
-        <div class="param${vals[p.key] !== p.default ? ' changed' : ''}" id="p-${p.key}">
+        <div class="param${vals[p.key] !== p.default && p.format !== 'button' ? ' changed' : ''}" id="p-${p.key}">
           <div class="row"><span class="label">${p.label}${p.hint ? `<span class="hint">${p.hint}</span>` : ''}</span>
-            <span class="right">
+            ${p.format === 'button' ? '' : `<span class="right">
               <button class="undo" data-reset="${p.key}" title="${t('resetOne', { v: fmt(p, p.default) })}" aria-label="${t('resetOneAria', { label: p.label })}">↺</button>
               <span class="value" id="v-${p.key}">${valueHtml(p, vals[p.key])}</span>
-            </span></div>
-          ${p.options ? `<div class="opts" data-key="${p.key}" role="radiogroup" aria-label="${p.label}">${p.options.map((o, i) =>
+            </span>`}</div>
+          ${p.format === 'button' ? `<div class="opts"><button class="act" data-act="${p.key}">${p.button || p.label}</button></div>` : p.options ? `<div class="opts" data-key="${p.key}" role="radiogroup" aria-label="${p.label}">${p.options.map((o, i) =>
             `<button data-opt="${i}" class="${vals[p.key] === i ? 'on' : ''}" role="radio" aria-checked="${vals[p.key] === i}">${o}</button>`).join('')}</div>` : p.format === 'color' ? colorControl(p, vals[p.key]) : `
           <div class="track" title="${t('dblclickReset', { v: fmt(p, p.default) })}">
             <input type="range" data-key="${p.key}" min="${p.min}" max="${p.max}" step="${p.step}" value="${vals[p.key]}" aria-label="${p.label}">
@@ -730,7 +734,8 @@ function setParam(key, v) {
     $('adaptive').checked = v === 1;
   } else {
     const p = paramOf(key);
-    if (p.options) {
+    if (p.format === 'button') ;                         // A one-shot action: the value only counts presses, so the theme sees a change
+    else if (p.options) {
       document.querySelectorAll(`.opts[data-key="${key}"] button`).forEach(b => { const on = +b.dataset.opt === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
     } else if (p.format === 'color') {
       const box = document.querySelector(`.colors[data-key="${key}"]`);
@@ -744,8 +749,8 @@ function setParam(key, v) {
       fill(inp);
     }
     const valueEl = $('v-' + key);
-    valueEl.innerHTML = valueHtml(p, v);
-    $('p-' + key).classList.toggle('changed', v !== p.default);
+    if (valueEl) valueEl.innerHTML = valueHtml(p, v);
+    $('p-' + key).classList.toggle('changed', v !== p.default && p.format !== 'button');
   }
   (state.params[state.theme] = state.params[state.theme] || {})[key] = v;
   pending[key] = v;
@@ -760,6 +765,8 @@ $('controls').addEventListener('input', e => {
 $('controls').addEventListener('click', e => {
   const b = e.target.closest('[data-reset]');
   if (b) setParam(b.dataset.reset, paramOf(b.dataset.reset).default);
+  const act = e.target.closest('[data-act]');
+  if (act) { const k = act.dataset.act, n = valuesOf(themeById(state.theme))[k]; setParam(k, ((n | 0) % 999999) + 1); }
   const o = e.target.closest('[data-opt]');
   if (o) setParam(o.closest('.opts').dataset.key, +o.dataset.opt);
   const sw = e.target.closest('[data-color]');

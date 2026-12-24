@@ -1340,6 +1340,156 @@
       ]
     },
     {
+      "id": "snow",
+      "name": "Snowy Night",
+      "desc": "A snowy evening hillside that follows the clock. Snow piles on your icons and the taskbar, a little plow clears it, robins visit, and you can roll snowballs into a snowman",
+      "page": "snow.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/snowy%20night.webp?v=755d2c3f16) center / cover no-repeat, radial-gradient(circle at 62% 64%, #f4f7ff 0 9px, transparent 10px), radial-gradient(circle at 62% 52%, #f4f7ff 0 6px, transparent 7px), radial-gradient(circle at 84% 58%, rgba(255,200,120,.8) 0 4px, transparent 9px), linear-gradient(180deg, #0b1532 0%, #22355f 55%, #8b9ac4 70%, #c9d4ee 100%)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Snowfall",
+          "params": [
+            {
+              "key": "snow",
+              "label": "Snowfall",
+              "hint": "How much snow falls; 0 stops it",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
+              "key": "wind",
+              "label": "Wind",
+              "hint": "How hard the gusts blow; they turn now and then",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 0.6,
+              "format": "percent"
+            },
+            {
+              "key": "accum",
+              "label": "Piling speed",
+              "hint": "How fast snow builds up on icons and the taskbar",
+              "min": 0,
+              "max": 3,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "drift",
+              "label": "Drift height",
+              "hint": "How high the snow can pile",
+              "min": 8,
+              "max": 80,
+              "step": 1,
+              "default": 34,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Clear zone",
+              "hint": "Space kept free between the snow on one icon and the label of the icon above",
+              "min": 0,
+              "max": 30,
+              "step": 1,
+              "default": 4,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Outside",
+          "params": [
+            {
+              "key": "time",
+              "label": "Time of day",
+              "hint": "Clock follows this computer: dawn, a gray day, golden evening, and a starry night",
+              "default": 0,
+              "options": [
+                "Clock",
+                "Day",
+                "Night"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Life",
+          "params": [
+            {
+              "key": "plow",
+              "label": "Snowplow",
+              "hint": "How often the little plow drives along the taskbar",
+              "default": 1,
+              "options": [
+                "Off",
+                "Occasional",
+                "Busy"
+              ]
+            },
+            {
+              "key": "wildlife",
+              "label": "Wildlife",
+              "hint": "Robins, a squirrel, and a fox",
+              "default": 1,
+              "options": [
+                "Off",
+                "On"
+              ]
+            },
+            {
+              "key": "icicles",
+              "label": "Icicles",
+              "hint": "Icicles hang from snowy icons, drip, and snap off when knocked",
+              "default": 1,
+              "options": [
+                "Off",
+                "On"
+              ]
+            },
+            {
+              "key": "cursor",
+              "label": "Play with the cursor",
+              "hint": "Sweep snow off icons, drag on snow to roll a snowball, and stack three into a snowman",
+              "default": 1,
+              "options": [
+                "Off",
+                "On"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Clean up",
+          "params": [
+            {
+              "key": "sweep",
+              "label": "Clear all snow",
+              "hint": "Sends a swarm of tiny plows to sweep the whole desktop",
+              "format": "button",
+              "button": "Clear now",
+              "min": 0,
+              "max": 999999,
+              "step": 1,
+              "default": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "railway",
       "name": "Tiny Railway",
       "desc": "Toy trains loop around your icons, stop at little stations, and run through a tunnel past villages and fields",

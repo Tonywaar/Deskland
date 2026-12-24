@@ -1002,6 +1002,88 @@
         }
       }
     },
+    "snow": {
+      "name": "Snowy Night",
+      "desc": "A snowy evening hillside that follows the clock. Snow piles on your icons and the taskbar, a little plow clears it, robins visit, and you can roll snowballs into a snowman",
+      "groups": [
+        "Snowfall",
+        "Around icons",
+        "Outside",
+        "Life",
+        "Clean up"
+      ],
+      "params": {
+        "snow": {
+          "label": "Snowfall",
+          "hint": "How much snow falls; 0 stops it"
+        },
+        "wind": {
+          "label": "Wind",
+          "hint": "How hard the gusts blow; they turn now and then"
+        },
+        "accum": {
+          "label": "Piling speed",
+          "hint": "How fast snow builds up on icons and the taskbar"
+        },
+        "drift": {
+          "label": "Drift height",
+          "hint": "How high the snow can pile",
+          "unit": "px"
+        },
+        "sigma": {
+          "label": "Clear zone",
+          "hint": "Space kept free between the snow on one icon and the label of the icon above",
+          "unit": "px"
+        },
+        "time": {
+          "label": "Time of day",
+          "hint": "Clock follows this computer: dawn, a gray day, golden evening, and a starry night",
+          "options": [
+            "Clock",
+            "Day",
+            "Night"
+          ]
+        },
+        "plow": {
+          "label": "Snowplow",
+          "hint": "How often the little plow drives along the taskbar",
+          "options": [
+            "Off",
+            "Occasional",
+            "Busy"
+          ]
+        },
+        "wildlife": {
+          "label": "Wildlife",
+          "hint": "Robins, a squirrel, and a fox",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "icicles": {
+          "label": "Icicles",
+          "hint": "Icicles hang from snowy icons, drip, and snap off when knocked",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "cursor": {
+          "label": "Play with the cursor",
+          "hint": "Sweep snow off icons, drag on snow to roll a snowball, and stack three into a snowman",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "sweep": {
+          "label": "Clear all snow",
+          "hint": "Sends a swarm of tiny plows to sweep the whole desktop",
+          "button": "Clear now"
+        }
+      }
+    },
     "railway": {
       "name": "Tiny Railway",
       "desc": "Toy trains loop around your icons, stop at little stations, and run through a tunnel past villages and fields",

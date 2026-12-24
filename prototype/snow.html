@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deskland · Snowy Night</title>
+<!--
+  Deskland snow theme. A quiet winter evening: snow falls in layers, piles up in soft caps on the icons and in drifts
+  on the taskbar, and can be swept, rolled into snowballs, and stacked into snowmen. A tiny plow, robins, a squirrel,
+  and a fox come by now and then. The sky follows the clock.
+  snow.js holds the world, snow physics, play, drawing, and the host bridge. snow-life.js holds the plow, animals, and snowmen.
+  Plain page flags: ?seed=<n>, ?warm=<seconds>, ?hour=<0-24>, ?taskbar=<px>, ?snowman=1, and any public setting, such as ?wind=2.
+  Shift-drag moves the sample icons; a plain drag on snow rolls a snowball.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a2952; }
+  #art { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+  #ghosts { position: fixed; inset: 0; pointer-events: none; display: none; }
+  body.preview #ghosts { display: block; }
+  .ghost { position: absolute; }
+  .ghost i { position: absolute; left: 50%; top: 4px; width: 48px; height: 48px; margin-left: -24px; border-radius: 9px;
+    background: rgba(255,255,255,.14); box-shadow: 0 0 0 1px rgba(255,255,255,.34); }
+  .ghost b { position: absolute; left: 14%; right: 14%; top: 60px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.26); }
+</style>
+</head>
+<body>
+<canvas id="art"></canvas>
+<div id="ghosts"></div>
+<script src="snow-life.js"></script>
+<script src="snow.js"></script>
+<script src="share.js"></script>
+</body>
+</html>

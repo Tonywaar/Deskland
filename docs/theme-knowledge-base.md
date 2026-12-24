@@ -6,7 +6,7 @@ Deskland is a Windows adaptive wallpaper. A WebView2 window sits under the real 
 
 This repo is **Deskland Preview**. The app UI, comments, and docs are English only. There is no zh-CN locale. Strings in `themes.json` are English.
 
-Free ready themes: `beach`, `meadow`, `meadow-night`, `beach-night`, `worldmap`, `worldmap-dark`, `forest`, `forest-night`, `doodle`, `doodle-dark`, `doodle-monsters`, `doodle-monsters-dark`, `spiders`, `zen`, `circuit`, `stars`, `rain`, `railway`, `railway-night`, `ants`, and `ants-night`. Locked catalog entries stay in `themes.json` with no `page` and no `groups`, and the settings list does not show them.
+Free ready themes: `beach`, `meadow`, `meadow-night`, `beach-night`, `worldmap`, `worldmap-dark`, `forest`, `forest-night`, `doodle`, `doodle-dark`, `doodle-monsters`, `doodle-monsters-dark`, `spiders`, `zen`, `circuit`, `stars`, `rain`, `snow`, `railway`, `railway-night`, `ants`, and `ants-night`. Locked catalog entries stay in `themes.json` with no `page` and no `groups`, and the settings list does not show them.
 
 ## Layout
 
