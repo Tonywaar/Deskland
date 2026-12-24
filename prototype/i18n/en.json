@@ -934,11 +934,12 @@
     },
     "rain": {
       "name": "Rainy Window",
-      "desc": "Rain on the glass at night, with blurred city lights behind. Drops slide down and flow around your icons",
+      "desc": "Rain on the glass with a blurred city behind, by day or by night. Drops slide down and flow around your icons, and a storm can bring soft lightning",
       "groups": [
         "Around icons",
         "Rain",
-        "Outside"
+        "Outside",
+        "Storm"
       ],
       "params": {
         "sigma": {
@@ -962,9 +963,17 @@
           "label": "Mist on the glass",
           "hint": "How foggy the window is"
         },
+        "daylight": {
+          "label": "Follow the clock",
+          "hint": "Dawn, day, and evening outside follow this computer's time; off keeps it night",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
         "city": {
           "label": "City lights",
-          "hint": "The view behind the glass",
+          "hint": "How the city looks at night. With Follow the clock on, it shows after sunset",
           "options": [
             "Dusk",
             "Night",
@@ -978,6 +987,18 @@
             "Off",
             "On"
           ]
+        },
+        "storm": {
+          "label": "Thunderstorm",
+          "hint": "Dark clouds, heavier rain, and soft lightning behind the buildings",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "thunder": {
+          "label": "Lightning",
+          "hint": "How often lightning flashes during a storm"
         }
       }
     },

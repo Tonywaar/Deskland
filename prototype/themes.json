@@ -1222,7 +1222,7 @@
     {
       "id": "rain",
       "name": "Rainy Window",
-      "desc": "Rain on the glass at night, with blurred city lights behind. Drops slide down and flow around your icons",
+      "desc": "Rain on the glass with a blurred city behind, by day or by night. Drops slide down and flow around your icons, and a storm can bring soft lightning",
       "page": "rain.html",
       "status": "ready",
       "product": "free",
@@ -1293,9 +1293,16 @@
           "name": "Outside",
           "params": [
             {
+              "key": "daylight",
+              "label": "Follow the clock",
+              "hint": "Dawn, day, and evening outside follow this computer's time; off keeps it night",
+              "default": 1,
+              "options": ["Off", "On"]
+            },
+            {
               "key": "city",
               "label": "City lights",
-              "hint": "The view behind the glass",
+              "hint": "How the city looks at night. With Follow the clock on, it shows after sunset",
               "default": 1,
               "options": ["Dusk", "Night", "Neon"]
             },
@@ -1305,6 +1312,28 @@
               "hint": "Far lights brighten and dim now and then",
               "default": 1,
               "options": ["Off", "On"]
+            }
+          ]
+        },
+        {
+          "name": "Storm",
+          "params": [
+            {
+              "key": "storm",
+              "label": "Thunderstorm",
+              "hint": "Dark clouds, heavier rain, and soft lightning behind the buildings",
+              "default": 0,
+              "options": ["Off", "On"]
+            },
+            {
+              "key": "thunder",
+              "label": "Lightning",
+              "hint": "How often lightning flashes during a storm",
+              "min": 0.2,
+              "max": 3,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
             }
           ]
         }
