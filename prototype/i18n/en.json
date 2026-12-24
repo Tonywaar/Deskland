@@ -113,7 +113,7 @@
     "comingSoon": "Coming soon:",
     "purchaseTitle": "Get the Wallpaper edition",
     "purchaseTheme": "“{name}” is included in the Wallpaper edition.",
-    "purchaseMessage": "The preview includes Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, Doodle Art Dark, Doodle Monsters Light, Doodle Monsters Dark, and Tiny Spiders.",
+    "purchaseMessage": "The preview includes Beach, Night Beach, Meadow, Night Meadow, Forest, Night Forest, Old Map, Dark Map, Doodle Art Light, Doodle Art Dark, Doodle Monsters Light, Doodle Monsters Dark, Tiny Spiders, Zen Garden, Circuit Board, Constellations, Rainy Window, Tiny Railway, Night Railway, Ant Colony, and Night Ant Colony.",
     "purchaseLater": "Keep exploring",
     "purchaseWebsite": "Visit website"
   },
@@ -785,6 +785,369 @@
         "paper": {
           "label": "Wall color",
           "hint": "Pick any color. Silk and spiders adjust to stay visible"
+        }
+      }
+    },
+    "zen": {
+      "name": "Zen Garden",
+      "desc": "Your icons rest on moss islands while raked sand ripples around them, petals fall, and a small monk sweeps",
+      "groups": [
+        "Around icons",
+        "Garden",
+        "Characters"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Moss size",
+          "hint": "How far the moss spreads around your icons",
+          "unit": "px"
+        },
+        "rings": {
+          "label": "Sand rings",
+          "hint": "How many raked rings follow the shape of the moss"
+        },
+        "sand": {
+          "label": "Sand color",
+          "hint": "Pick any color for the raked sand"
+        },
+        "tree": {
+          "label": "Cherry tree",
+          "hint": "A blossoming tree in the most open spot",
+          "options": [
+            "Hide",
+            "Show"
+          ]
+        },
+        "petals": {
+          "label": "Falling petals",
+          "hint": "How many petals drift down and settle on the sand"
+        },
+        "monk": {
+          "label": "Monk",
+          "hint": "Walks the rows with a rake and sweeps up the petals",
+          "options": [
+            "Hide",
+            "Show"
+          ]
+        },
+        "cat": {
+          "label": "Cat",
+          "hint": "Sleeps most of the day and sometimes strolls to a new spot",
+          "options": [
+            "Hide",
+            "Show"
+          ]
+        }
+      }
+    },
+    "circuit": {
+      "name": "Circuit Board",
+      "desc": "Every icon becomes a chip. Copper traces find their way between them, light pulses run along, and LEDs blink",
+      "groups": [
+        "Around icons",
+        "Board",
+        "Signals"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Icon gap",
+          "hint": "How far other parts stay from your icons",
+          "unit": "px"
+        },
+        "parts": {
+          "label": "Parts",
+          "hint": "How many chips, capacitors, and LEDs sit on the board"
+        },
+        "traces": {
+          "label": "Copper traces",
+          "hint": "How many pins are wired up"
+        },
+        "board": {
+          "label": "Board color",
+          "hint": "Pick any color for the board"
+        },
+        "pulse": {
+          "label": "Light pulses",
+          "hint": "How often light runs along the traces; 0 turns it off"
+        },
+        "glow": {
+          "label": "Light color",
+          "hint": "Pick any color for the pulses and most LEDs"
+        }
+      }
+    },
+    "stars": {
+      "name": "Constellations",
+      "desc": "A calm night sky where original constellations draw themselves star by star in the gaps between your icons",
+      "groups": [
+        "Around icons",
+        "Constellations",
+        "Sky"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Quiet space",
+          "hint": "How much calm, dark sky surrounds your icons",
+          "unit": "px"
+        },
+        "figures": {
+          "label": "Constellations",
+          "hint": "The most figures in the sky at once. Each one fades after a while and another takes its turn"
+        },
+        "names": {
+          "label": "Names",
+          "hint": "Write the name under each figure",
+          "options": [
+            "Hide",
+            "Show"
+          ]
+        },
+        "ink": {
+          "label": "Line color",
+          "hint": "Pick any color for the lines between the stars"
+        },
+        "stars": {
+          "label": "Stars",
+          "hint": "How many small stars fill the sky"
+        },
+        "twinkle": {
+          "label": "Twinkle",
+          "hint": "How often stars sparkle; 0% keeps them steady"
+        },
+        "meteors": {
+          "label": "Shooting stars",
+          "hint": "How often one crosses the sky; 0 turns them off"
+        },
+        "hill": {
+          "label": "Hills",
+          "hint": "Dark hills along the bottom, with a stargazer and a dog",
+          "options": [
+            "Hide",
+            "Show"
+          ]
+        },
+        "sky": {
+          "label": "Sky color",
+          "hint": "Pick any color for the night sky"
+        }
+      }
+    },
+    "rain": {
+      "name": "Rainy Window",
+      "desc": "Rain on the glass at night, with blurred city lights behind. Drops slide down and flow around your icons",
+      "groups": [
+        "Around icons",
+        "Rain",
+        "Outside"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Dry space",
+          "hint": "How far the drops and mist stay from your icons",
+          "unit": "px"
+        },
+        "rain": {
+          "label": "Rain",
+          "hint": "How many drops run down the glass; 0 stops the rain"
+        },
+        "pace": {
+          "label": "Drop speed",
+          "hint": "How fast the drops slide"
+        },
+        "size": {
+          "label": "Drop size",
+          "hint": "Size of the running drops"
+        },
+        "mist": {
+          "label": "Mist on the glass",
+          "hint": "How foggy the window is"
+        },
+        "city": {
+          "label": "City lights",
+          "hint": "The view behind the glass",
+          "options": [
+            "Dusk",
+            "Night",
+            "Neon"
+          ]
+        },
+        "flicker": {
+          "label": "Changing lights",
+          "hint": "Far lights brighten and dim now and then",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
+    },
+    "railway": {
+      "name": "Tiny Railway",
+      "desc": "Toy trains loop around your icons, stop at little stations, and run through a tunnel past villages and fields",
+      "groups": [
+        "Around icons",
+        "Trains",
+        "Landscape"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Track distance",
+          "hint": "How far the track runs from your icons",
+          "unit": "px"
+        },
+        "trains": {
+          "label": "Trains",
+          "hint": "The most trains running at once, one on each track"
+        },
+        "pace": {
+          "label": "Train speed",
+          "hint": "How fast the trains run between stations"
+        },
+        "smoke": {
+          "label": "Steam",
+          "hint": "How much steam the engines puff; 0 turns it off"
+        },
+        "season": {
+          "label": "Season",
+          "hint": "Colors of the trees, fields, and ground",
+          "options": [
+            "Summer",
+            "Autumn",
+            "Winter"
+          ]
+        },
+        "trees": {
+          "label": "Trees",
+          "hint": "How many trees grow between the tracks"
+        }
+      }
+    },
+    "railway-night": {
+      "name": "Night Railway",
+      "desc": "The same toy railway after dark, with headlights on the track, lit windows, and glowing station lamps",
+      "groups": [
+        "Around icons",
+        "Trains",
+        "Landscape"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Track distance",
+          "hint": "How far the track runs from your icons",
+          "unit": "px"
+        },
+        "trains": {
+          "label": "Trains",
+          "hint": "The most trains running at once, one on each track"
+        },
+        "pace": {
+          "label": "Train speed",
+          "hint": "How fast the trains run between stations"
+        },
+        "smoke": {
+          "label": "Steam",
+          "hint": "How much steam the engines puff; 0 turns it off"
+        },
+        "season": {
+          "label": "Season",
+          "hint": "Colors of the trees, fields, and ground",
+          "options": [
+            "Summer",
+            "Autumn",
+            "Winter"
+          ]
+        },
+        "trees": {
+          "label": "Trees",
+          "hint": "How many trees grow between the tracks"
+        },
+        "glow": {
+          "label": "Lights",
+          "hint": "How bright the windows, lamps, and headlights are"
+        }
+      }
+    },
+    "ants": {
+      "name": "Ant Colony",
+      "desc": "A colony seen through the soil. Your icons are its chambers, and ants dig tunnels, carry food, and store it",
+      "groups": [
+        "Around icons",
+        "Ants",
+        "Ground"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Chamber size",
+          "hint": "How roomy the chambers around your icons are",
+          "unit": "px"
+        },
+        "ants": {
+          "label": "Ants",
+          "hint": "How many ants live in the colony"
+        },
+        "pace": {
+          "label": "Work speed",
+          "hint": "How fast the ants walk and dig"
+        },
+        "size": {
+          "label": "Ant size",
+          "hint": "Size of the ants. Tunnels keep their width"
+        },
+        "ant": {
+          "label": "Ant color",
+          "hint": "Pick any color for the ants"
+        },
+        "rooms": {
+          "label": "Rooms",
+          "hint": "How many rooms the colony has besides your icons"
+        },
+        "soil": {
+          "label": "Soil color",
+          "hint": "Pick any color for the ground"
+        }
+      }
+    },
+    "ants-night": {
+      "name": "Night Ant Colony",
+      "desc": "The same colony at night, lit from inside by tiny lamps, with fireflies over the grass",
+      "groups": [
+        "Around icons",
+        "Ants",
+        "Ground"
+      ],
+      "params": {
+        "sigma": {
+          "label": "Chamber size",
+          "hint": "How roomy the chambers around your icons are",
+          "unit": "px"
+        },
+        "ants": {
+          "label": "Ants",
+          "hint": "How many ants live in the colony"
+        },
+        "pace": {
+          "label": "Work speed",
+          "hint": "How fast the ants walk and dig"
+        },
+        "size": {
+          "label": "Ant size",
+          "hint": "Size of the ants. Tunnels keep their width"
+        },
+        "ant": {
+          "label": "Ant color",
+          "hint": "Pick any color for the ants"
+        },
+        "rooms": {
+          "label": "Rooms",
+          "hint": "How many rooms the colony has besides your icons"
+        },
+        "soil": {
+          "label": "Soil color",
+          "hint": "Pick any color for the ground"
+        },
+        "glow": {
+          "label": "Lights",
+          "hint": "How bright the lamps, mushrooms, and fireflies are"
         }
       }
     },

@@ -931,6 +931,768 @@
       ]
     },
     {
+      "id": "zen",
+      "name": "Zen Garden",
+      "desc": "Your icons rest on moss islands while raked sand ripples around them, petals fall, and a small monk sweeps",
+      "page": "zen.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/zen%20garden.webp?v=8ccd8af46f) center / cover no-repeat, radial-gradient(ellipse 15% 22% at 30% 48%, #56803a 96%, transparent 100%), radial-gradient(circle at 74% 34%, #8d8d88 0 9px, #56803a 10px 17px, transparent 18px), radial-gradient(circle at 82% 76%, #f2a7bd 0 15px, transparent 16px), repeating-radial-gradient(ellipse 22% 32% at 30% 48%, transparent 0 88%, rgba(140,112,70,.35) 92% 100%), repeating-linear-gradient(180deg, #ece0c6 0 4px, #cfbf9d 4px 7px)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Moss size",
+              "hint": "How far the moss spreads around your icons",
+              "min": 6,
+              "max": 70,
+              "step": 1,
+              "default": 20,
+              "unit": "px"
+            },
+            {
+              "key": "rings",
+              "label": "Sand rings",
+              "hint": "How many raked rings follow the shape of the moss",
+              "min": 2,
+              "max": 12,
+              "step": 1,
+              "default": 6
+            }
+          ]
+        },
+        {
+          "name": "Garden",
+          "params": [
+            {
+              "key": "sand",
+              "label": "Sand color",
+              "hint": "Pick any color for the raked sand",
+              "min": 0,
+              "max": 16777215,
+              "step": 1,
+              "default": 14997435,
+              "format": "color",
+              "presets": [14997435, 14210252, 15788760, 13215874, 9411235, 4869975]
+            },
+            {
+              "key": "tree",
+              "label": "Cherry tree",
+              "hint": "A blossoming tree in the most open spot",
+              "default": 1,
+              "options": ["Hide", "Show"]
+            },
+            {
+              "key": "petals",
+              "label": "Falling petals",
+              "hint": "How many petals drift down and settle on the sand",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            }
+          ]
+        },
+        {
+          "name": "Characters",
+          "params": [
+            {
+              "key": "monk",
+              "label": "Monk",
+              "hint": "Walks the rows with a rake and sweeps up the petals",
+              "default": 1,
+              "options": ["Hide", "Show"]
+            },
+            {
+              "key": "cat",
+              "label": "Cat",
+              "hint": "Sleeps most of the day and sometimes strolls to a new spot",
+              "default": 1,
+              "options": ["Hide", "Show"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuit",
+      "name": "Circuit Board",
+      "desc": "Every icon becomes a chip. Copper traces find their way between them, light pulses run along, and LEDs blink",
+      "page": "circuit.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/circuit%20board.webp?v=991a9168b4) center / cover no-repeat, radial-gradient(circle at 63% 40%, #5dffb0 0 3px, transparent 9px), radial-gradient(circle at 30% 76%, #5dffb0 0 3px, transparent 9px), linear-gradient(#262a2f, #262a2f) 24% 42% / 40px 36px no-repeat, linear-gradient(#262a2f, #262a2f) 80% 62% / 46px 46px no-repeat, repeating-linear-gradient(0deg, transparent 0 9px, #3d8a68 9px 11px) 50% 46% / 42% 34px no-repeat, linear-gradient(135deg, #17694e, #0c4433)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Icon gap",
+              "hint": "How far other parts stay from your icons",
+              "min": 16,
+              "max": 90,
+              "step": 1,
+              "default": 34,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Board",
+          "params": [
+            {
+              "key": "parts",
+              "label": "Parts",
+              "hint": "How many chips, capacitors, and LEDs sit on the board",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
+              "key": "traces",
+              "label": "Copper traces",
+              "hint": "How many pins are wired up",
+              "min": 0.2,
+              "max": 1.4,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
+              "key": "board",
+              "label": "Board color",
+              "hint": "Pick any color for the board",
+              "min": 0,
+              "max": 16777215,
+              "step": 1,
+              "default": 1006146,
+              "format": "color",
+              "presets": [1006146, 1195896, 1776930, 4857195, 9051940, 8018452]
+            }
+          ]
+        },
+        {
+          "name": "Signals",
+          "params": [
+            {
+              "key": "pulse",
+              "label": "Light pulses",
+              "hint": "How often light runs along the traces; 0 turns it off",
+              "min": 0,
+              "max": 3,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "glow",
+              "label": "Light color",
+              "hint": "Pick any color for the pulses and most LEDs",
+              "min": 0,
+              "max": 16777215,
+              "step": 1,
+              "default": 6160304,
+              "format": "color",
+              "presets": [6160304, 5231359, 16758858, 16735610, 11898111, 16777215]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "name": "Constellations",
+      "desc": "A calm night sky where original constellations draw themselves star by star in the gaps between your icons",
+      "page": "stars.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/constellations.webp?v=62eddded72) center / cover no-repeat, radial-gradient(circle at 30% 30%, #fff 0 2px, transparent 3px), radial-gradient(circle at 44% 18%, #fff 0 2px, transparent 3px), radial-gradient(circle at 58% 34%, #fff 0 2px, transparent 3px), radial-gradient(circle at 52% 58%, #fff 0 2px, transparent 3px), radial-gradient(circle at 34% 56%, #fff 0 2px, transparent 3px), radial-gradient(circle at 82% 26%, #dbe6ff 0 1.5px, transparent 2.5px), radial-gradient(circle at 14% 66%, #dbe6ff 0 1.5px, transparent 2.5px), radial-gradient(ellipse 60% 22% at 70% 60%, rgba(150,130,200,.45), transparent), linear-gradient(180deg, #0a1030 0%, #2a3a78 84%, #050914 85%)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Quiet space",
+              "hint": "How much calm, dark sky surrounds your icons",
+              "min": 10,
+              "max": 120,
+              "step": 1,
+              "default": 36,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Constellations",
+          "params": [
+            {
+              "key": "figures",
+              "label": "Constellations",
+              "hint": "The most figures in the sky at once. Each one fades after a while and another takes its turn",
+              "min": 1,
+              "max": 9,
+              "step": 1,
+              "default": 5
+            },
+            {
+              "key": "names",
+              "label": "Names",
+              "hint": "Write the name under each figure",
+              "default": 1,
+              "options": ["Hide", "Show"]
+            },
+            {
+              "key": "ink",
+              "label": "Line color",
+              "hint": "Pick any color for the lines between the stars",
+              "min": 0,
+              "max": 16777215,
+              "step": 1,
+              "default": 12177663,
+              "format": "color",
+              "presets": [12177663, 16769704, 16758984, 11989202, 14205695, 16777215]
+            }
+          ]
+        },
+        {
+          "name": "Sky",
+          "params": [
+            {
+              "key": "stars",
+              "label": "Stars",
+              "hint": "How many small stars fill the sky",
+              "min": 0.2,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
+              "key": "twinkle",
+              "label": "Twinkle",
+              "hint": "How often stars sparkle; 0% keeps them steady",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
+              "key": "meteors",
+              "label": "Shooting stars",
+              "hint": "How often one crosses the sky; 0 turns them off",
+              "min": 0,
+              "max": 3,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "hill",
+              "label": "Hills",
+              "hint": "Dark hills along the bottom, with a stargazer and a dog",
+              "default": 1,
+              "options": ["Hide", "Show"]
+            },
+            {
+              "key": "sky",
+              "label": "Sky color",
+              "hint": "Pick any color for the night sky",
+              "min": 0,
+              "max": 16777215,
+              "step": 1,
+              "default": 1450575,
+              "format": "color",
+              "presets": [1450575, 791078, 2759242, 930624, 3808312, 1842212]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "name": "Rainy Window",
+      "desc": "Rain on the glass at night, with blurred city lights behind. Drops slide down and flow around your icons",
+      "page": "rain.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/rainy%20window.webp?v=03f7b2beea) center / cover no-repeat, radial-gradient(ellipse 3px 5px at 26% 40%, #dfe8fa 60%, transparent), radial-gradient(ellipse 3px 5px at 58% 62%, #dfe8fa 60%, transparent), radial-gradient(ellipse 3px 5px at 81% 30%, #dfe8fa 60%, transparent), radial-gradient(circle at 22% 62%, rgba(255,190,100,.75) 0 14px, transparent 16px), radial-gradient(circle at 48% 48%, rgba(120,165,255,.7) 0 17px, transparent 19px), radial-gradient(circle at 74% 70%, rgba(255,110,95,.7) 0 19px, transparent 21px), radial-gradient(circle at 88% 50%, rgba(255,225,170,.6) 0 11px, transparent 13px), linear-gradient(180deg, #1b2648, #4a4a70)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Dry space",
+              "hint": "How far the drops and mist stay from your icons",
+              "min": 8,
+              "max": 90,
+              "step": 1,
+              "default": 30,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Rain",
+          "params": [
+            {
+              "key": "rain",
+              "label": "Rain",
+              "hint": "How many drops run down the glass; 0 stops the rain",
+              "min": 0,
+              "max": 3,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "pace",
+              "label": "Drop speed",
+              "hint": "How fast the drops slide",
+              "min": 0.3,
+              "max": 3,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "size",
+              "label": "Drop size",
+              "hint": "Size of the running drops",
+              "min": 0.6,
+              "max": 1.8,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "mist",
+              "label": "Mist on the glass",
+              "hint": "How foggy the window is",
+              "min": 0,
+              "max": 1.6,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            }
+          ]
+        },
+        {
+          "name": "Outside",
+          "params": [
+            {
+              "key": "city",
+              "label": "City lights",
+              "hint": "The view behind the glass",
+              "default": 1,
+              "options": ["Dusk", "Night", "Neon"]
+            },
+            {
+              "key": "flicker",
+              "label": "Changing lights",
+              "hint": "Far lights brighten and dim now and then",
+              "default": 1,
+              "options": ["Off", "On"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "railway",
+      "name": "Tiny Railway",
+      "desc": "Toy trains loop around your icons, stop at little stations, and run through a tunnel past villages and fields",
+      "page": "railway.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/tiny%20railway.webp?v=413db67c20) center / cover no-repeat, radial-gradient(ellipse 25% 37% at 38% 50%, #93bd62 92%, transparent 93%), radial-gradient(ellipse 28% 42% at 38% 50%, #7a5a42 94%, transparent 95%), radial-gradient(ellipse 30% 45% at 38% 50%, #c8bca6 95%, transparent 96%), linear-gradient(#c8402f, #c8402f) 38% 7% / 44px 7px no-repeat, radial-gradient(circle at 76% 26%, #4f8a45 0 9px, transparent 10px), radial-gradient(circle at 84% 44%, #3d7547 0 11px, transparent 12px), radial-gradient(circle at 74% 74%, #6aa24b 0 10px, transparent 11px), radial-gradient(circle at 90% 78%, #4f8a45 0 8px, transparent 9px), linear-gradient(135deg, #a4c96f, #83b159)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Track distance",
+              "hint": "How far the track runs from your icons",
+              "min": 24,
+              "max": 110,
+              "step": 1,
+              "default": 46,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Trains",
+          "params": [
+            {
+              "key": "trains",
+              "label": "Trains",
+              "hint": "The most trains running at once, one on each track",
+              "min": 1,
+              "max": 6,
+              "step": 1,
+              "default": 4
+            },
+            {
+              "key": "pace",
+              "label": "Train speed",
+              "hint": "How fast the trains run between stations",
+              "min": 0.3,
+              "max": 2.5,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "smoke",
+              "label": "Steam",
+              "hint": "How much steam the engines puff; 0 turns it off",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            }
+          ]
+        },
+        {
+          "name": "Landscape",
+          "params": [
+            {
+              "key": "season",
+              "label": "Season",
+              "hint": "Colors of the trees, fields, and ground",
+              "default": 0,
+              "options": ["Summer", "Autumn", "Winter"]
+            },
+            {
+              "key": "trees",
+              "label": "Trees",
+              "hint": "How many trees grow between the tracks",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "railway-night",
+      "name": "Night Railway",
+      "desc": "The same toy railway after dark, with headlights on the track, lit windows, and glowing station lamps",
+      "page": "railway-night.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/night%20railway.webp?v=1cbc01e411) center / cover no-repeat, radial-gradient(circle at 30% 40%, #ffb54a 0 4px, transparent 14px), radial-gradient(circle at 72% 60%, #ffb54a 0 4px, transparent 14px), linear-gradient(135deg, #2c4a3a, #1c3330)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Track distance",
+              "hint": "How far the track runs from your icons",
+              "min": 24,
+              "max": 110,
+              "step": 1,
+              "default": 46,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Trains",
+          "params": [
+            {
+              "key": "trains",
+              "label": "Trains",
+              "hint": "The most trains running at once, one on each track",
+              "min": 1,
+              "max": 6,
+              "step": 1,
+              "default": 4
+            },
+            {
+              "key": "pace",
+              "label": "Train speed",
+              "hint": "How fast the trains run between stations",
+              "min": 0.3,
+              "max": 2.5,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "smoke",
+              "label": "Steam",
+              "hint": "How much steam the engines puff; 0 turns it off",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            }
+          ]
+        },
+        {
+          "name": "Landscape",
+          "params": [
+            {
+              "key": "season",
+              "label": "Season",
+              "hint": "Colors of the trees, fields, and ground",
+              "default": 0,
+              "options": ["Summer", "Autumn", "Winter"]
+            },
+            {
+              "key": "trees",
+              "label": "Trees",
+              "hint": "How many trees grow between the tracks",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
+              "key": "glow",
+              "label": "Lights",
+              "hint": "How bright the windows, lamps, and headlights are",
+              "min": 0,
+              "max": 1.5,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ants",
+      "name": "Ant Colony",
+      "desc": "A colony seen through the soil. Your icons are its chambers, and ants dig tunnels, carry food, and store it",
+      "page": "ants.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/ant%20colony.webp?v=56636bd3c6) center / cover no-repeat, radial-gradient(ellipse 14% 20% at 28% 52%, #432a22 95%, transparent 100%), radial-gradient(ellipse 12% 12% at 70% 44%, #55382a 95%, transparent 100%), radial-gradient(ellipse 11% 11% at 60% 80%, #55382a 95%, transparent 100%), radial-gradient(circle at 48% 49%, #e08a45 0 3px, transparent 4px), radial-gradient(circle at 54% 47%, #e08a45 0 3px, transparent 4px), linear-gradient(#432a22, #432a22) 50% 48% / 36% 9px no-repeat, linear-gradient(180deg, #a9d8ea 0 9%, #6aa643 9% 15%, #94663f 15%, #5c3c2c 100%)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Chamber size",
+              "hint": "How roomy the chambers around your icons are",
+              "min": 14,
+              "max": 60,
+              "step": 1,
+              "default": 24,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Ants",
+          "params": [
+            {
+              "key": "ants",
+              "label": "Ants",
+              "hint": "How many ants live in the colony",
+              "min": 4,
+              "max": 80,
+              "step": 1,
+              "default": 34
+            },
+            {
+              "key": "pace",
+              "label": "Work speed",
+              "hint": "How fast the ants walk and dig",
+              "min": 0.3,
+              "max": 3,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "size",
+              "label": "Ant size",
+              "hint": "Size of the ants. Tunnels keep their width",
+              "min": 0.7,
+              "max": 1.8,
+              "step": 0.05,
+              "default": 1.1,
+              "format": "times"
+            },
+            {
+              "key": "ant",
+              "label": "Ant color",
+              "hint": "Pick any color for the ants",
+              "min": 0,
+              "max": 16777215,
+              "step": 1,
+              "default": 14715461,
+              "format": "color",
+              "presets": [14715461, 13652540, 15254627, 10275178, 12165864, 14275272]
+            }
+          ]
+        },
+        {
+          "name": "Ground",
+          "params": [
+            {
+              "key": "rooms",
+              "label": "Rooms",
+              "hint": "How many rooms the colony has besides your icons",
+              "min": 0.4,
+              "max": 1.6,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
+              "key": "soil",
+              "label": "Soil color",
+              "hint": "Pick any color for the ground",
+              "min": 0,
+              "max": 16777215,
+              "step": 1,
+              "default": 9725503,
+              "format": "color",
+              "presets": [9725503, 8014392, 11111006, 7039562, 6249062, 9198194]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ants-night",
+      "name": "Night Ant Colony",
+      "desc": "The same colony at night, lit from inside by tiny lamps, with fireflies over the grass",
+      "page": "ants-night.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/night%20ant%20colony.webp?v=9f0a7cc5ca) center / cover no-repeat, radial-gradient(circle at 34% 50%, #ffa63d 0 4px, transparent 20px), radial-gradient(circle at 70% 66%, #ffa63d 0 4px, transparent 20px), linear-gradient(180deg, #1c2a60 0 14%, #3a2622 15%, #261817 100%)",
+      "thumbSource": "custom",
+      "groups": [
+        {
+          "name": "Around icons",
+          "params": [
+            {
+              "key": "sigma",
+              "label": "Chamber size",
+              "hint": "How roomy the chambers around your icons are",
+              "min": 14,
+              "max": 60,
+              "step": 1,
+              "default": 24,
+              "unit": "px"
+            }
+          ]
+        },
+        {
+          "name": "Ants",
+          "params": [
+            {
+              "key": "ants",
+              "label": "Ants",
+              "hint": "How many ants live in the colony",
+              "min": 4,
+              "max": 80,
+              "step": 1,
+              "default": 34
+            },
+            {
+              "key": "pace",
+              "label": "Work speed",
+              "hint": "How fast the ants walk and dig",
+              "min": 0.3,
+              "max": 3,
+              "step": 0.05,
+              "default": 1,
+              "format": "times"
+            },
+            {
+              "key": "size",
+              "label": "Ant size",
+              "hint": "Size of the ants. Tunnels keep their width",
+              "min": 0.7,
+              "max": 1.8,
+              "step": 0.05,
+              "default": 1.1,
+              "format": "times"
+            },
+            {
+              "key": "ant",
+              "label": "Ant color",
+              "hint": "Pick any color for the ants",
+              "min": 0,
+              "max": 16777215,
+              "step": 1,
+              "default": 14715461,
+              "format": "color",
+              "presets": [14715461, 13652540, 15254627, 10275178, 12165864, 14275272]
+            }
+          ]
+        },
+        {
+          "name": "Ground",
+          "params": [
+            {
+              "key": "rooms",
+              "label": "Rooms",
+              "hint": "How many rooms the colony has besides your icons",
+              "min": 0.4,
+              "max": 1.6,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            },
+            {
+              "key": "soil",
+              "label": "Soil color",
+              "hint": "Pick any color for the ground",
+              "min": 0,
+              "max": 16777215,
+              "step": 1,
+              "default": 9725503,
+              "format": "color",
+              "presets": [9725503, 8014392, 11111006, 7039562, 6249062, 9198194]
+            },
+            {
+              "key": "glow",
+              "label": "Lights",
+              "hint": "How bright the lamps, mushrooms, and fireflies are",
+              "min": 0,
+              "max": 1.5,
+              "step": 0.05,
+              "default": 1,
+              "format": "percent"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pinkforest",
       "name": "Pink Forest",
       "desc": "A watercolor forest: translucent pink treetops on fine ink trunks",

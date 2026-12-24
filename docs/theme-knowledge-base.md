@@ -6,7 +6,7 @@ Deskland is a Windows adaptive wallpaper. A WebView2 window sits under the real 
 
 This repo is **Deskland Preview**. The app UI, comments, and docs are English only. There is no zh-CN locale. Strings in `themes.json` are English.
 
-Free ready themes: `beach`, `meadow`, `meadow-night`, `beach-night`, `worldmap`, `worldmap-dark`, `forest`, `forest-night`, `doodle`, `doodle-dark`, `doodle-monsters`, `doodle-monsters-dark`, and `spiders`. Locked catalog entries stay in `themes.json` with no `page` and no `groups`, and the settings list does not show them.
+Free ready themes: `beach`, `meadow`, `meadow-night`, `beach-night`, `worldmap`, `worldmap-dark`, `forest`, `forest-night`, `doodle`, `doodle-dark`, `doodle-monsters`, `doodle-monsters-dark`, `spiders`, `zen`, `circuit`, `stars`, `rain`, `railway`, `railway-night`, `ants`, and `ants-night`. Locked catalog entries stay in `themes.json` with no `page` and no `groups`, and the settings list does not show them.
 
 ## Layout
 
@@ -24,6 +24,7 @@ Free ready themes: `beach`, `meadow`, `meadow-night`, `beach-night`, `worldmap`,
 | `prototype/beach-palms.js` | Beach palms, local layer |
 | `prototype/meadow-boy.js` | Boy + kite, local textures |
 | `prototype/meadow-cat.js` | Cat, scissor-limited redraw |
+| `prototype/scene-kit.js` | Shared base of `zen`, `circuit`, `stars`, `rain`, `railway`, and `ants`: still layer, moving boxes, path finding, contours, pause, preview, host messages. Start a new theme from it |
 | `prototype/settings.html` | Settings UI and live preview iframe |
 | `prototype/share.js` | Privacy share. Loaded at the end of every theme page |
 | `prototype/i18n/en.json` | English UI strings. No zh-CN locale |
