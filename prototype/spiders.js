@@ -105,7 +105,7 @@ function newSpider() {
 function adopt(s, web) {
   s.web = web;
   web.keeper = rnd() < 0.4;                              // Some webs stay up long enough to gather dew
-  web.quota = web.keeper ? 99 : 4 + ((rnd() * 6) | 0);
+  web.quota = web.keeper ? 999 : 12 + ((rnd() * 14) | 0);
   webs.push(web);
 }
 function remember(web) { recent.push(web.home); if (recent.length > 4) recent.shift(); }
@@ -249,7 +249,7 @@ function* build(s) {
     tally(web);
     spoil(boxOf(t));
     if (s.retire) return true;
-    if (web.built > 0.75) { const b = prey(web); if (b) yield* hunt(s, b); }
+    for (let b; !s.retire && (b = prey(web));) yield* hunt(s, b);
     work -= (T - t0) * Math.max(1, P.pace);
     if (work < 0) { yield* idle(s, rand(3, 11) / P.pace); work = rand(12, 30); }
   }
@@ -338,7 +338,7 @@ function* hunt(s, b) {
   while (face(s, web.face, 2.2) > 0.05) yield;
   s.act = 'feed';
   const meal = rand(12, 24);
-  for (let t = 0; t < meal; t += DT) { b.left = 1 - t / meal; yield; }
+  for (let t = 0; t < meal; t += prey(web) ? DT * 2.5 : DT) { b.left = 1 - t / meal; yield; }      // Eats faster while the next one waits
   s.act = '';
   b.gone = true;
   web.meals++;
@@ -472,11 +472,11 @@ function updateLegs(s) {
 
 /* ---------------------------------------------------------------- Bugs */
 
-const BUGS = {
-  gnat: { r: 19, v: 62, fly: true },
-  moth: { r: 26, v: 74, fly: true },
-  firefly: { r: 20, v: 34, fly: true },
-  beetle: { r: 16, v: 24, fly: false },
+const BUGS = {                                           // r: painted reach, body: how close silk must be to hold it
+  gnat: { r: 19, v: 62, body: 4.5, fly: true },
+  moth: { r: 26, v: 74, body: 7, fly: true },
+  firefly: { r: 20, v: 34, body: 5, fly: true },
+  beetle: { r: 16, v: 24, body: 5, fly: false },
 };
 const GLOW_R = 92;
 function hourNow() { return QS.has('hour') ? +QS.get('hour') : new Date().getHours(); }
@@ -485,7 +485,7 @@ function newBug(force) {
   const odds = { gnat: 6, beetle: night ? 0.9 : 1.9, moth: night ? 3.4 : evening ? 2.2 : 0.6, firefly: night && T > 600 ? 1.5 : T > 5400 ? 0.2 : 0 };
   let kind = force, n = rnd() * Object.values(odds).reduce((a, b) => a + b, 0);
   if (!kind) for (const k in odds) { n -= odds[k]; if (n <= 0) { kind = k; break; } }
-  const b = { kind: kind || 'gnat', x: 0, y: 0, a: 0, turn: 0, phase: rnd() * 10, state: 'free', until: T + rand(45, 110), web: null, passed: null, wrap: 0, left: 1, calm: 0, by: null, hidden: false, gone: false };
+  const b = { kind: kind || 'gnat', x: 0, y: 0, a: 0, turn: 0, phase: rnd() * 10, state: 'free', until: T + rand(45, 110), web: null, wrap: 0, left: 1, calm: 0, by: null, hidden: false, gone: false };
   b.glow = { of: b };
   if (BUGS[b.kind].fly) {
     for (let i = 0; i < 12; i++) {
@@ -585,20 +585,18 @@ function bugStep(b) {
   if (b.state !== 'free') return;
   if (BUGS[b.kind].fly) flyStep(b); else b.run.next();
   if (b.calm > 0) { b.calm -= DT; return; }
-  for (const web of webs) {
-    if (web.built < 0.7 || web.over) continue;
+  for (const web of webs) {                              // A net always holds, also while it is still being built
     const x = web.box;
-    if (b.x < x[0] || b.y < x[1] || b.x > x[2] || b.y > x[3]) { if (b.passed === web) b.passed = null; continue; }
-    if (b.passed === web || !touching(web, b.x, b.y, 5)) continue;
-    if (bugs.some(o => o.web === web) || rnd() > (BUGS[b.kind].fly ? 0.6 : 0.4)) {                // Slips past this time
-      b.passed = web;
-      if (rnd() < 0.5) ripple(web, b.x, b.y, 0.6);
-      continue;
-    }
-    b.state = 'stuck'; b.web = web; b.calm = rand(0.4, 1); b.until = T + 55;
+    if (web.over || b.x < x[0] || b.y < x[1] || b.x > x[2] || b.y > x[3] || !snared(web, b.x, b.y, BUGS[b.kind].body * sizeNow())) continue;
+    b.state = 'stuck'; b.web = web; b.calm = rand(0.4, 1); b.until = T + 180;
     ripple(web, b.x, b.y, 4.2);
     break;
   }
+}
+// Sticky silk holds a bug. So do the spokes and the rim where they carry sticky silk; the long anchor lines do not.
+function snared(web, x, y, d) {
+  if (touching(web, x, y, d)) return true;
+  return web.threads.some(t => t.done && t.phase < 3 && distTo(t, x, y) < d) && !!touching(web, x, y, d + 18 * unit);
 }
 // A finished sticky strand (or a bridge cable) within reach of a point.
 function touching(web, x, y, d) {
