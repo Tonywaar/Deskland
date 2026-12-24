@@ -1422,6 +1422,16 @@
                 "Day",
                 "Night"
               ]
+            },
+            {
+              "key": "look",
+              "label": "Style",
+              "hint": "Painted turns the scene into a hand-painted storybook: bold shapes, puffy clouds, and blue shadows on the snow",
+              "default": 0,
+              "options": [
+                "Natural",
+                "Painted"
+              ]
             }
           ]
         },

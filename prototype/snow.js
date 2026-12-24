@@ -8,7 +8,7 @@ const QS = new URLSearchParams(location.search);
 const WALL = QS.has('wallpaper');
 const PREVIEW = QS.has('preview');
 // Keep public defaults and ranges in sync with themes.json
-const P = { snow: 1, wind: 0.6, accum: 1, drift: 34, sigma: 4, plow: 1, wildlife: 1, icicles: 1, time: 0, cursor: 1, sweep: 0, quality: 2, cap30: true };
+const P = { snow: 1, wind: 0.6, accum: 1, drift: 34, sigma: 4, plow: 1, wildlife: 1, icicles: 1, time: 0, look: 0, cursor: 1, sweep: 0, quality: 2, cap30: true };
 const DEFAULTS = Object.assign({}, P);
 const SLIDERS = [
   { key: 'snow', min: 0, max: 2 },
@@ -20,6 +20,7 @@ const SLIDERS = [
   { key: 'wildlife', min: 0, max: 1 },
   { key: 'icicles', min: 0, max: 1 },
   { key: 'time', min: 0, max: 2 },     // 0 follow the clock, 1 day, 2 night
+  { key: 'look', min: 0, max: 1 },     // 0 natural, 1 painted
   { key: 'cursor', min: 0, max: 1 },
   { key: 'sweep', min: 0, max: 999999 },   // A press counter: each new value sends the plows to clear everything
 ];
@@ -70,25 +71,33 @@ const G = () => 1500 * U;            // Gravity
 
 // Four looks; the clock blends between them. night: 0 day to 1 deep night. warm: the low sun glow at dawn and evening.
 const LOOKS = {
-  night: { top: 0x09122e, mid: 0x182850, low: 0x334774, far: 0x2a3b62, hill: 0x8494bd, pine: 0x0e182b, snow: 0xc8d4ee, shade: 0x7084b6, glow: 0x6d7fb8, fog: 0x7d8dbd, night: 1, warm: 0 },
-  dawn: { top: 0x3a4776, mid: 0xab88a8, low: 0xf0b69c, far: 0x8a86a8, hill: 0xd6c6d8, pine: 0x323856, snow: 0xf6ecf1, shade: 0xa8a2cc, glow: 0xffb08c, fog: 0xe6c6d2, night: 0.3, warm: 1 },
-  day: { top: 0x8aa2bd, mid: 0xbfccda, low: 0xdfe6ec, far: 0xa4b3c4, hill: 0xe6ecf2, pine: 0x3b4f60, snow: 0xfafcff, shade: 0xaebfd6, glow: 0xffffff, fog: 0xe4eaf1, night: 0, warm: 0 },
-  evening: { top: 0x33457a, mid: 0xc98f78, low: 0xf6c07a, far: 0x977f95, hill: 0xeed4c4, pine: 0x2f2b45, snow: 0xfdefdf, shade: 0xb09ab8, glow: 0xffaf58, fog: 0xeec8aa, night: 0.24, warm: 1 },
+  night: { top: 0x09122e, mid: 0x182850, low: 0x334774, far: 0x2a3b62, hill: 0x8494bd, pine: 0x0e182b, snow: 0xc8d4ee, shade: 0x7084b6, glow: 0x6d7fb8, fog: 0x7d8dbd, cloud: 0x1a2650, cloudLit: 0x3c4c80, night: 1, warm: 0 },
+  dawn: { top: 0x3a4776, mid: 0xab88a8, low: 0xf0b69c, far: 0x8a86a8, hill: 0xd6c6d8, pine: 0x323856, snow: 0xf6ecf1, shade: 0xa8a2cc, glow: 0xffb08c, fog: 0xe6c6d2, cloud: 0x8e7ea4, cloudLit: 0xffd0bc, night: 0.3, warm: 1 },
+  day: { top: 0x8aa2bd, mid: 0xbfccda, low: 0xdfe6ec, far: 0xa4b3c4, hill: 0xe6ecf2, pine: 0x3b4f60, snow: 0xfafcff, shade: 0xaebfd6, glow: 0xffffff, fog: 0xe4eaf1, cloud: 0xbac6d3, cloudLit: 0xf2f5f9, night: 0, warm: 0 },
+  evening: { top: 0x33457a, mid: 0xc98f78, low: 0xf6c07a, far: 0x977f95, hill: 0xeed4c4, pine: 0x2f2b45, snow: 0xfdefdf, shade: 0xb09ab8, glow: 0xffaf58, fog: 0xeec8aa, cloud: 0x84668a, cloudLit: 0xffc690, night: 0.24, warm: 1 },
+};
+// The Painted look: clearer, more saturated colors, bright cloud tops, and blue shadows on the snow
+const PAINTED = {
+  night: { top: 0x0a1a44, mid: 0x1b3a7a, low: 0x3e64a6, far: 0x2c4d8c, hill: 0xa2b9e4, pine: 0x10305a, snow: 0xd6e3fb, shade: 0x7893cf, glow: 0x9ab8ff, fog: 0x7e9ad4, cloud: 0x23396e, cloudLit: 0x8aa6dc, night: 1, warm: 0 },
+  dawn: { top: 0x4a62ae, mid: 0xdca0bc, low: 0xffd4a8, far: 0x8c8ec8, hill: 0xf6e2ea, pine: 0x34508a, snow: 0xfff4f4, shade: 0xb4abe2, glow: 0xffc49c, fog: 0xf6d8e2, cloud: 0xc996b8, cloudLit: 0xfff0e0, night: 0.25, warm: 1 },
+  day: { top: 0x2f86d6, mid: 0x7cc0ef, low: 0xd4ecfa, far: 0x6f9ad2, hill: 0xf4f9ff, pine: 0x24676a, snow: 0xffffff, shade: 0x9fc0ea, glow: 0xffffff, fog: 0xe6f2fc, cloud: 0xa9c6e6, cloudLit: 0xffffff, night: 0, warm: 0 },
+  evening: { top: 0x34489a, mid: 0xe2896c, low: 0xffcf80, far: 0x93789e, hill: 0xfde4cf, pine: 0x2e3c6c, snow: 0xfff3e4, shade: 0xbe9fc8, glow: 0xffb456, fog: 0xf6cfae, cloud: 0xd47f74, cloudLit: 0xffe2aa, night: 0.2, warm: 1 },
 };
 const CLOCK = [[0, 'night'], [5.3, 'night'], [6.7, 'dawn'], [8.4, 'day'], [15.4, 'day'], [17, 'evening'], [18.5, 'night'], [24, 'night']];
 const hourNow = () => { if (QS.has('hour')) return +QS.get('hour'); const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
 function lookNow() {
   const h = P.time === 1 ? 12 : P.time === 2 ? 23 : hourNow();
-  let a = LOOKS.night, b = a, k = 0;
+  const set = P.look === 1 ? PAINTED : LOOKS;
+  let a = set.night, b = a, k = 0;
   for (let i = 1; i < CLOCK.length; i++) if (h < CLOCK[i][0]) {
-    a = LOOKS[CLOCK[i - 1][1]]; b = LOOKS[CLOCK[i][1]]; k = ease((h - CLOCK[i - 1][0]) / (CLOCK[i][0] - CLOCK[i - 1][0]));
+    a = set[CLOCK[i - 1][1]]; b = set[CLOCK[i][1]]; k = ease((h - CLOCK[i - 1][0]) / (CLOCK[i][0] - CLOCK[i - 1][0]));
     break;
   }
   const o = { hour: h };
   for (const key in a) o[key] = typeof a[key] === 'number' && key !== 'night' && key !== 'warm' ? mixc(rgb(a[key]), rgb(b[key]), k) : lerp(a[key], b[key], k);
   o.light = mixc(o.snow, [255, 255, 255], 0.5);                       // Top of the snow
   o.ink = mixc(o.shade, [20, 26, 48], 0.55);                          // Outlines and carved marks
-  o.tag = [o.top, o.mid, o.snow, o.pine].map(c => c.map(v => v / 4 | 0).join('.')).join('|') + '|' + Math.round(o.night * 30) + '|' + Math.round(o.warm * 20);
+  o.tag = P.look + '|' + [o.top, o.mid, o.snow, o.pine].map(c => c.map(v => v / 4 | 0).join('.')).join('|') + '|' + Math.round(o.night * 30) + '|' + Math.round(o.warm * 20);
   return o;
 }
 // Colors of creatures and the plow, darkened toward the night sky
@@ -110,97 +119,7 @@ function taskbarH() {
   if (PREVIEW) tb = Math.round((tb || 48) * H / sh);
   return tb;
 }
-const farY = x => GROUND - H * 0.25 - H * 0.1 * fbm1(x / (W * 0.17) + (seed % 97));
-const hillY = x => GROUND - H * 0.115 - H * 0.055 * fbm1(x / (W * 0.12) + (seed % 89) + 40);
-
-// A pine: dark tiers with snow lying on each one
-function pine(g, x, base, h, col, snowCol) {
-  const tiers = h > 40 * U ? 5 : 4, w0 = h * 0.62;
-  g.fillStyle = col;
-  g.fillRect(x - h * 0.03, base - h * 0.16, h * 0.06, h * 0.16);
-  for (let t = 0; t < tiers; t++) {
-    const k = t / tiers, w = w0 * (1 - k * 0.72), y = base - h * 0.12 - k * h * 0.78, th = h * 0.34;
-    g.fillStyle = col;
-    g.beginPath(); g.moveTo(x - w / 2, y); g.lineTo(x, y - th); g.lineTo(x + w / 2, y); g.quadraticCurveTo(x, y - th * 0.12, x - w / 2, y); g.fill();
-    g.fillStyle = snowCol;
-    g.beginPath(); g.moveTo(x - w * 0.36, y - th * 0.24); g.lineTo(x, y - th); g.lineTo(x + w * 0.4, y - th * 0.2);
-    g.quadraticCurveTo(x + w * 0.1, y - th * 0.36, x - w * 0.08, y - th * 0.28); g.quadraticCurveTo(x - w * 0.2, y - th * 0.36, x - w * 0.36, y - th * 0.24); g.fill();
-  }
-}
-function paintCabin(g) {
-  const c = cabin, s = c.s, x = c.x, y = c.y;
-  const wall = css(mixc(mixc([116, 74, 50], pal.top, pal.night * 0.5), pal.far, 0.18)), roofSnow = css(mixc(pal.hill, [255, 255, 255], 0.3));
-  g.fillStyle = css(mixc([70, 46, 36], pal.top, pal.night * 0.5)); g.fillRect(x + 12 * s, y - 40 * s, 6 * s, 14 * s);   // Chimney
-  g.fillStyle = wall; g.fillRect(x - 24 * s, y - 24 * s, 48 * s, 24 * s);
-  g.fillStyle = css(mixc([88, 56, 40], pal.top, pal.night * 0.5));
-  for (let i = 1; i < 5; i++) g.fillRect(x - 24 * s, y - 24 * s + i * 5 * s, 48 * s, 0.8 * s);   // Logs
-  g.fillStyle = roofSnow;                                                                        // Thick snow on the roof
-  g.beginPath(); g.moveTo(x - 31 * s, y - 22 * s); g.lineTo(x, y - 42 * s); g.lineTo(x + 31 * s, y - 22 * s);
-  g.quadraticCurveTo(x + 28 * s, y - 17 * s, x + 22 * s, y - 20 * s); g.quadraticCurveTo(x, y - 17 * s, x - 22 * s, y - 20 * s); g.quadraticCurveTo(x - 29 * s, y - 17 * s, x - 31 * s, y - 22 * s); g.fill();
-  g.fillRect(x + 11 * s, y - 42 * s, 8 * s, 3 * s);
-  const lit = 0.18 + 0.82 * pal.night, glass = mixc([60, 72, 96], [255, 196, 110], lit);
-  for (const wx of [-15, 7]) { g.fillStyle = css(glass); g.fillRect(x + wx * s, y - 17 * s, 8 * s, 7 * s); g.fillStyle = wall; g.fillRect(x + (wx + 3.6) * s, y - 17 * s, 0.8 * s, 7 * s); }
-  g.fillStyle = css(mixc([58, 38, 30], pal.top, pal.night * 0.5)); g.fillRect(x - 4 * s, y - 15 * s, 7 * s, 15 * s);
-  if (pal.night > 0.15) {                                                                        // Warm light on the snow outside
-    g.globalCompositeOperation = 'lighter';
-    const f = g.createRadialGradient(x, y - 12 * s, 0, x, y - 12 * s, 46 * s);
-    f.addColorStop(0, 'rgba(255,170,80,' + (0.34 * pal.night) + ')'); f.addColorStop(1, 'rgba(255,170,80,0)');
-    g.fillStyle = f; g.fillRect(x - 50 * s, y - 60 * s, 100 * s, 70 * s);
-    g.globalCompositeOperation = 'source-over';
-  }
-}
-function paintSky(g) {
-  const f = g.createLinearGradient(0, 0, 0, GROUND);
-  f.addColorStop(0, css(pal.top)); f.addColorStop(0.6, css(pal.mid)); f.addColorStop(1, css(pal.low));
-  g.fillStyle = f; g.fillRect(-2, -2, W + 4, H + 4);
-  if (pal.warm > 0.02) {                                         // Low sun behind the haze
-    const gx = pal.hour < 12 ? W * 0.18 : W * 0.82, gy = GROUND - H * 0.24, s = g.createRadialGradient(gx, gy, 0, gx, gy, W * 0.6);
-    s.addColorStop(0, css(pal.glow, 0.5 * pal.warm)); s.addColorStop(0.35, css(pal.glow, 0.16 * pal.warm)); s.addColorStop(1, css(pal.glow, 0));
-    g.fillStyle = s; g.fillRect(0, 0, W, GROUND);
-  }
-  if (pal.night > 0.05) {                                        // Still stars; a few of them twinkle on top
-    const r = rngOf(seed + 7);
-    for (let i = W * H / 3600; i > 0; i--) {
-      const x = r() * W, y = r() * r() * (GROUND - H * 0.3), k = r(), a = pal.night * (0.2 + 0.7 * r());
-      g.fillStyle = 'rgba(232,238,255,' + a.toFixed(3) + ')';
-      g.fillRect(x, y, (0.6 + k * k * 1.3) * Math.max(U, 0.6), (0.6 + k * k * 1.3) * Math.max(U, 0.6));
-    }
-  }
-  g.beginPath(); g.moveTo(-2, GROUND);                           // Far mountains with white tops
-  for (let x = -2; x <= W + 8; x += 6) g.lineTo(x, farY(x));
-  g.lineTo(W + 8, GROUND); g.closePath();
-  const m = g.createLinearGradient(0, GROUND - H * 0.36, 0, GROUND - H * 0.12);
-  m.addColorStop(0, css(mixc(pal.snow, pal.far, 0.3))); m.addColorStop(1, css(pal.far));
-  g.fillStyle = m; g.fill();
-  const fogY = GROUND - H * 0.2, fb = g.createLinearGradient(0, fogY - H * 0.08, 0, fogY + H * 0.06);
-  fb.addColorStop(0, css(pal.fog, 0)); fb.addColorStop(0.6, css(pal.fog, 0.42)); fb.addColorStop(1, css(pal.fog, 0.1));
-  g.fillStyle = fb; g.fillRect(0, fogY - H * 0.08, W, H * 0.14);
-  g.beginPath(); g.moveTo(-2, GROUND);                           // Near snowy hills
-  for (let x = -2; x <= W + 8; x += 5) g.lineTo(x, hillY(x));
-  g.lineTo(W + 8, GROUND); g.closePath();
-  const hg = g.createLinearGradient(0, GROUND - H * 0.18, 0, GROUND);
-  hg.addColorStop(0, css(pal.hill)); hg.addColorStop(1, css(mixc(mixc(pal.hill, pal.shade, 0.75), pal.pine, 0.22)));
-  g.fillStyle = hg; g.fill();
-  const rp = rngOf(seed + 21), farPine = css(mixc(pal.pine, pal.far, 0.42)), farSnow = css(mixc(pal.hill, pal.far, 0.15));
-  for (let x = -10; x < W + 10; x += (5 + rp() * 16) * U) {      // Small pines on the hills, in groves
-    if (fbm1(x / (300 * U) + 7) < 0.47) continue;
-    if (cabin && Math.abs(x - cabin.x) < 40 * cabin.s) continue;
-    pine(g, x, hillY(x) + 4 * U, (12 + rp() * 24) * U, farPine, farSnow);
-  }
-  if (cabin) paintCabin(g);
-  const low = g.createLinearGradient(0, GROUND - H * 0.08, 0, GROUND);   // Mist over the snowfield
-  low.addColorStop(0, css(pal.fog, 0)); low.addColorStop(1, css(pal.fog, 0.3));
-  g.fillStyle = low; g.fillRect(0, GROUND - H * 0.08, W, H * 0.08);
-  const near = css(pal.pine), nearSnow = css(mixc(pal.snow, pal.shade, 0.18));
-  const band = g.createLinearGradient(0, GROUND - 34 * U, 0, GROUND);   // Dark undergrowth, so the drifts stand out
-  band.addColorStop(0, css(pal.pine, 0)); band.addColorStop(1, css(pal.pine, 0.85));
-  g.fillStyle = band; g.fillRect(0, GROUND - 34 * U, W, 34 * U + 2);
-  for (let x = -20; x < W + 30; x += (9 + rp() * 18) * U) {      // The edge of the forest, right behind the taskbar drifts
-    const k = fbm1(x / (480 * U) + 3);
-    if (k < 0.18) continue;
-    pine(g, x, GROUND + 10 * U, (34 + rp() * 70) * U * (0.45 + k * 0.95), near, nearSnow);
-  }
-}
+// The backdrop (sky, mountains, hills, trees, cabin) is painted by snow-scenery.js
 
 /* ---------------------------------------------------------------- Snow surfaces */
 
@@ -375,7 +294,7 @@ function newFlake(f, top) {
   const u = Math.random(), L = u < LAYERS[0].share ? LAYERS[0] : u < LAYERS[0].share + LAYERS[1].share ? LAYERS[1] : LAYERS[2], k = Math.random();
   f = f || {};
   f.L = L; f.x = rr(-40, W + 40); f.y = top ? rr(-30, -4) : rr(-20, GROUND);
-  f.r = lerp(L.r[0], L.r[1], k) * U * (PREVIEW ? 1.6 : 1); f.v = lerp(L.v[0], L.v[1], k) * U * rr(0.85, 1.15);
+  f.r = lerp(L.r[0], L.r[1], k) * U * (PREVIEW ? 1.6 : 1) * (P.look === 1 ? 1.35 : 1); f.v = lerp(L.v[0], L.v[1], k) * U * rr(0.85, 1.15) * (P.look === 1 ? 0.85 : 1);
   f.ph = rr(0, TAU); f.sw = rr(4, 16) * U; f.f = rr(0.5, 1.6);
   return f;
 }
@@ -732,12 +651,19 @@ function busy() {
 
 /* ---------------------------------------------------------------- Drawing */
 
-let dot = null, crystalArt = [];
+let dot = null, flakeArt = [], crystalArt = [];
 function sprites() {
-  dot = layerOf(32, 32);
-  const d = dot.getContext('2d'), f = d.createRadialGradient(16, 16, 0, 16, 16, 16);
-  f.addColorStop(0, 'rgba(255,255,255,1)'); f.addColorStop(0.45, 'rgba(255,255,255,.75)'); f.addColorStop(1, 'rgba(255,255,255,0)');
-  d.fillStyle = f; d.fillRect(0, 0, 32, 32);
+  const soft = stops => { const c = layerOf(32, 32), d = c.getContext('2d'), f = d.createRadialGradient(16, 16, 0, 16, 16, 16); for (const [k, v] of stops) f.addColorStop(k, v); d.fillStyle = f; d.fillRect(0, 0, 32, 32); return c; };
+  dot = soft([[0, 'rgba(255,255,255,1)'], [0.45, 'rgba(255,255,255,.75)'], [1, 'rgba(255,255,255,0)']]);
+  flakeArt = [
+    [dot, dot, soft([[0, 'rgba(255,255,255,.95)'], [0.3, 'rgba(255,255,255,.7)'], [1, 'rgba(255,255,255,0)']])],   // Natural: the near layer is softer, slightly out of focus
+    [0, 1, 2].map(i => {                                          // Painted: round flakes with a crisp edge and a faint blue rim
+      const c = layerOf(32, 32), d = c.getContext('2d');
+      d.fillStyle = i ? 'rgba(170,200,240,.55)' : 'rgba(255,255,255,0)'; d.beginPath(); d.arc(16, 16, 14.5, 0, TAU); d.fill();
+      d.fillStyle = '#fff'; d.beginPath(); d.arc(16, 16, i ? 12.5 : 14, 0, TAU); d.fill();
+      return c;
+    }),
+  ];
   crystalArt = [0, 1, 2].map(v => {
     const c = layerOf(64, 64), g = c.getContext('2d');
     g.translate(32, 32); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineCap = 'round';
@@ -759,7 +685,7 @@ function paintPile(g, s) {
   const peak = peakOf(s);
   if (s.kind === 'cap') paintIcicles(g, s);
   if (peak < 0.35) return;
-  const base = s.base, ov = s.kind === 'cap' ? Math.min(3.2 * U, peak * 0.4) : 0, bank = s.kind === 'bank';
+  const base = s.base, pt = painted(), ov = s.kind === 'cap' ? Math.min((pt ? 4.5 : 3.2) * U, peak * (pt ? 0.55 : 0.4)) : 0, bank = s.kind === 'bank';
   g.beginPath();
   g.moveTo(s.x0 - ov, base + (s.kind === 'cap' ? 0.6 : 3));
   let px = s.x0 + s.dx * 0.5, py = base - s.h[0];
@@ -771,6 +697,7 @@ function paintPile(g, s) {
   }
   g.quadraticCurveTo(s.x1 + ov, py, s.x1 + ov, base + (s.kind === 'cap' ? 0.6 : 3));
   g.closePath();
+  if (pt) { paintPilePainted(g, s, peak, bank); return; }
   const f = g.createLinearGradient(0, base - peak, 0, base);
   const light = bank ? mixc(pal.light, pal.shade, 0.25) : pal.light, mid = bank ? mixc(pal.snow, pal.shade, 0.35) : pal.snow, low = bank ? mixc(pal.shade, pal.ink, 0.2) : pal.shade;
   f.addColorStop(0, css(light)); f.addColorStop(Math.min(0.6, 5 * U / Math.max(peak, 1)), css(mid)); f.addColorStop(1, css(low));
@@ -778,6 +705,40 @@ function paintPile(g, s) {
   g.strokeStyle = css(pal.ink, s.kind === 'cap' ? 0.4 : 0.3); g.lineWidth = Math.max(0.6, 0.8 * U); g.stroke();
   if (s.kind === 'ground') {                                      // A bright rim along the top of the drift
     g.save(); g.clip(); g.strokeStyle = css([255, 255, 255], 0.55 + 0.25 * pal.night); g.lineWidth = 2.2 * U; g.translate(0, 1.2 * U); g.stroke(); g.restore();
+  }
+  if (peak > 2 * U) sparkle(g, s, 0.9);
+  if (s.kind === 'ground') { paintMarks(g, s); paintTracks(g); }
+}
+// Glints where the light catches the crust, the same ones every repaint
+function sparkle(g, s, a) {
+  const every = Math.max(2, Math.round(7 * U / s.dx));
+  g.fillStyle = 'rgba(255,255,255,' + (a * (0.55 + 0.45 * pal.night)).toFixed(3) + ')';
+  for (let i = 1; i < s.n - 1; i += every) {
+    const v = hash1(i * 31 + (s.x0 | 0) * 7 + seed);
+    if (v > 0.32 || s.h[i] < 2 * U) continue;
+    const x = s.x0 + (i + 0.5) * s.dx, y = s.base - s.h[i] + (1.5 + v * 9) * U * Math.min(1, s.h[i] / (12 * U)), r = (0.5 + v * 1.4) * U;
+    g.fillRect(x - r / 2, y - r / 2, r, r);
+  }
+}
+// The Painted look: flat white snow, a hard-edged blue shadow along the bottom, a bright lip on top, and a bold outline
+function paintPilePainted(g, s, peak, bank) {
+  const light = bank ? mixc(pal.light, pal.shade, 0.22) : pal.light, shade = bank ? mixc(pal.shade, pal.ink, 0.15) : pal.shade, line = mixc(pal.shade, pal.ink, 0.55);
+  g.fillStyle = css(light); g.fill();
+  g.save(); g.clip();
+  g.beginPath(); g.moveTo(s.x0 - 8 * U, s.base + 4);
+  for (let i = 0; i < s.n; i++) { const x = s.x0 + (i + 0.5) * s.dx; g.lineTo(x, s.base - s.h[i] * 0.42 + Math.min(4 * U, s.h[i] * 0.25)); }
+  g.lineTo(s.x1 + 8 * U, s.base + 4); g.closePath();
+  g.fillStyle = css(shade); g.fill();
+  g.restore();
+  g.strokeStyle = css(line); g.lineWidth = Math.max(0.8, (s.kind === 'cap' ? 1.1 : 1.4) * U); g.lineJoin = 'round'; g.stroke();
+  if (s.kind !== 'bank' && peak > 3 * U) {                       // Short bright strokes along the top
+    g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 1.4 * U; g.lineCap = 'round';
+    const every = Math.max(3, Math.round(26 * U / s.dx));
+    for (let i = 2; i < s.n - 3; i += every) {
+      if (s.h[i] < 3 * U || hash1(i + (s.x0 | 0) + seed) > 0.6) continue;
+      const x = s.x0 + (i + 0.5) * s.dx, x2 = x + Math.min(8 * U, every * s.dx * 0.4), j = Math.min(s.n - 1, i + Math.round((x2 - x) / s.dx));
+      g.beginPath(); g.moveTo(x, s.base - s.h[i] + 2.4 * U); g.lineTo(x2, s.base - s.h[j] + 2.4 * U); g.stroke();
+    }
   }
   if (s.kind === 'ground') { paintMarks(g, s); paintTracks(g); }
 }
@@ -864,8 +825,8 @@ function freshStill() {
 }
 function paintFlakes(g, layer) {
   g.globalAlpha = LAYERS[layer].a * (PREVIEW ? 1 : 0.95);
-  const L = LAYERS[layer];
-  for (const f of flakes) if (f.L === L) g.drawImage(dot, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+  const L = LAYERS[layer], art = flakeArt[P.look === 1 ? 1 : 0][layer], k = P.look === 1 ? 0.62 : 1;
+  for (const f of flakes) if (f.L === L) g.drawImage(art, f.x - f.r * k, f.y - f.r * k, f.r * 2 * k, f.r * 2 * k);
   g.globalAlpha = 1;
 }
 function paintAmbient(g) {
@@ -898,10 +859,7 @@ function paintAmbient(g) {
 function paintBall(g, b) {
   g.fillStyle = css(pal.ink, 0.22);                              // Contact shadow
   if (b.ground) { g.beginPath(); g.ellipse(b.x, b.y + b.r * 0.9, b.r * 0.8, b.r * 0.16, 0, 0, TAU); g.fill(); }
-  const f = g.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.4, b.r * 0.1, b.x, b.y, b.r);
-  f.addColorStop(0, css(pal.light)); f.addColorStop(0.65, css(pal.snow)); f.addColorStop(1, css(pal.shade));
-  g.fillStyle = f; g.beginPath(); g.arc(b.x, b.y, b.r, 0, TAU); g.fill();
-  g.strokeStyle = css(pal.ink, 0.35); g.lineWidth = Math.max(0.6, 0.8 * U); g.stroke();
+  paintSnowDisc(g, b.x, b.y, b.r);
   g.strokeStyle = css(pal.shade, 0.7); g.lineWidth = Math.max(0.6, b.r * 0.06);   // Lumps that turn as it rolls
   for (let i = 0; i < 4; i++) {
     const a = b.rot + i * 1.7, rr2 = b.r * (0.45 + 0.12 * (i % 2));
@@ -1007,7 +965,8 @@ function applySettings(v) {
     dirty = true;
     if (s.key === 'sweep') { if (gotSettings && P.sweep !== 0 && P.sweep !== was) clearAll(); continue; }
     if (s.key === 'drift' || s.key === 'sigma') plan = true;
-    if (s.key === 'time') { nextPal = T + 20; pal = lookNow(); tintCache.clear(); sky = null; }
+    if (s.key === 'time' || s.key === 'look') { nextPal = T + 20; pal = lookNow(); tintCache.clear(); sky = null; }
+    if (s.key === 'look') for (const f of flakes) newFlake(f, false);
     if (s.key === 'cursor') wantPointer();
     if (s.key === 'icicles') for (const c of caps) c.dirty = c.urgent = true;
   }

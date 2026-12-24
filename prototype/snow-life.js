@@ -73,12 +73,7 @@ function stepSnowmen(dt) {
     m.kick *= 1 - Math.min(1, dt * 2.5);
   }
 }
-function snowBall(g, x, y, r) {
-  const f = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
-  f.addColorStop(0, css(pal.light)); f.addColorStop(0.65, css(pal.snow)); f.addColorStop(1, css(pal.shade));
-  g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
-  g.strokeStyle = css(pal.ink, 0.35); g.lineWidth = Math.max(0.6, 0.8 * U); g.stroke();
-}
+const snowBall = (g, x, y, r) => paintSnowDisc(g, x, y, r);
 // A hat, its brim or rim at the origin, sitting on a head of radius r
 function paintHat(g, kind, r, col) {
   if (kind === 'top') {

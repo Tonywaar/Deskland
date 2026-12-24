@@ -1044,6 +1044,14 @@
             "Night"
           ]
         },
+        "look": {
+          "label": "Style",
+          "hint": "Painted turns the scene into a hand-painted storybook: bold shapes, puffy clouds, and blue shadows on the snow",
+          "options": [
+            "Natural",
+            "Painted"
+          ]
+        },
         "plow": {
           "label": "Snowplow",
           "hint": "How often the little plow drives along the taskbar",
